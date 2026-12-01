@@ -1,23 +1,24 @@
 # Track 01 analysis: which model should do French error correction?
 
-Date: first runs 2026-11-15, re-run 2026-11-17 after removing the answer leak and making grading consistent (commit `c2b34a5`). All four models have now been run with the tightened prompt (2026-11-21). CPU only, 18 sentences (13 with an error, 5 correct), temperature 0, one run per config.
+Date: first runs 2026-11-15, re-run 2026-11-17 after removing the answer leak and making grading consistent (commit `c2b34a5`). All four models were run with the tightened prompt on 2026-11-21, and mistral-small and gemma3:12b on a harder held-out set on 2026-12-01. Temperature 0, one run per config. Two test sets: the original 18 sentences (13 with an error, 5 correct) and the hard 25 (17 with an error, 8 correct).
 
 **Correction (2026-11-26):** the runs below were most likely not CPU only. Ollama uses the laptop's NVIDIA GPU, and how much of a model fits on it depends on what else is loaded. Treat the latency figures and findings 7 and 10 with that in mind. qwen3:4b also fails as a chat model with thinking off. See [Checks on 2026-11-26](#checks-on-2026-11-26). Accuracy scores are not re-tested.
 
 ## Decision (provisional)
 
-- **Use `mistral-small` for error detection and correction, without explanations.** With the tightened prompt it is the only model with perfect detection (18/18, 0/5 false positives), and it fixes all 18 sentences exactly (17 of 18 before). The next best, gemma3:12b, fixes 15. The old miss (s16) was a valid but over-aggressive rewrite. Dropping the `explanation` field (`--no-explain`) cut latency to about 24 s per sentence at full machine speed, with the same accuracy (finding 10). The 18 of 18 is one run, and the prompt was tightened after seeing s16, so it is optimistic (finding 1).
-- **Do not treat concept tags as reliable for any model yet.** With the tightened prompt and no explanations, mistral-small tags 11 of 13 correctly (0.85), gemma3:12b 9 of 13 (0.69), qwen3:8b 6 of 13 (0.46) and qwen3:4b 4 of 13 (0.31). The mastery tracker depends on these tags. All of mistral's and gemma's tag misses are label overlaps (finding 4), so a taxonomy fix may be cheaper than a model change.
+- **Keep `mistral-small` for error detection and correction for now, without explanations, but the margin over gemma3:12b is gone.** On the hard set gemma fixes more sentences (21 against 19 of 25) and misses fewer errors (0 against 1 of 17). Mistral has fewer false positives (2 against 3 of 8) and far better concept tags (14 against 8 of 17, lenient), which the mastery tracker needs. Its 18 of 18 on the original set did not hold up (finding 12).
+- **Do not treat concept tags as reliable for any model yet.** On the hard set, mistral-small tags 13 of 17 correctly (14 with overlapping labels accepted) and gemma3:12b 6 of 17 (8). On the original set they scored 11 and 9 of 13, and 13 and 11 lenient. Not all misses are label overlaps any more.
 - **Keep it off the live conversation path.** Even without explanations it takes 24 to 47 s per sentence depending on how fast the machine is running (finding 10), far too slow for the ASR → LLM → TTS loop. It is fast enough to run as a queued per-turn background job, but not to answer in real time. Batch it (end of session) or use it in writing mode where waiting is acceptable.
-- **`gemma3:12b` is not a replacement.** At 16 s per sentence it is about 1.5 times faster than mistral-small, but the tightened prompt did not remove its false positive on s12, and it fails s10 and s17. It is still too slow for live use.
+- **`gemma3:12b` is a real alternative for correction, not for tagging.** It is about 1.7 times faster (16.5 s against 28.5 s per sentence on the hard set) and fixes more, but it "corrected" 3 of 8 correct sentences and its tags are weak. Both are too slow for live use.
 - **Do not use thinking mode** on any model. The thinking runs were not repeated, so this rests on the first, leaky-prompt run (finding 6). It is 10 to 30 times slower and showed no accuracy gain there.
 - **Neither Qwen3 size is a candidate for correction.** On the tightened prompt 8b fixes 14 of 18 and 4b 12 of 18. A two-sentence gap in one run does not settle which is better (finding 3).
-- **Still provisional.** The test set is small and easy (see Caveats), and no model has been run more than once.
+- **Neither model is safe to show a learner unchecked.** Both marked correct sentences as wrong, including "Elle s'est lavé les cheveux" (finding 13). No model has been run more than once.
 
 ## Runs analysed
 
 | Config | Raw output |
 | --- | --- |
+| mistral-small, gemma3:12b (no think, `--no-explain`), tightened prompt, **hard set** (`test_sentences_hard.jsonl`), 2026-12-01 | `08_hard_set_mistral_gemma.jsonl` |
 | mistral-small, gemma3:12b, qwen3:4b, qwen3:8b (no think, `--no-explain`), **tightened prompt** (keep every word unless wrong), 2026-11-21 | `07_clean_prompt_mistral_4b_8b_gemma.jsonl` |
 | mistral-small (no think), with then without `--no-explain`, back to back, `performance` governor, 2026-11-21 | `06_clean_prompt_mistral_ab_performance_governor.jsonl` |
 | mistral-small (no think, `--no-explain`), clean prompt, `powersave` governor | `05_clean_prompt_mistral_no_explain.jsonl` |
@@ -33,9 +34,36 @@ Each file is the concatenation of the original timestamped result files for that
 
 The 2026-11-15 `mistral-small` think run (1 sentence) is excluded. `mistral-small` has no thinking mode, so Ollama rejects the flag and the script silently retries without it.
 
-The tightened-prompt runs (`07_...`) are the main results. The 2026-11-15 runs used a prompt that leaked answers and different grading, so their numbers are not comparable. For example, qwen3:8b's exact-fix score of 0.83 at that time does not match its own per-sentence table, which implies 0.78.
+The tightened-prompt runs on the hard set (`08_...`) and the original set (`07_...`) are the main results. The 2026-11-15 runs used a prompt that leaked answers and different grading, so their numbers are not comparable. For example, qwen3:8b's exact-fix score of 0.83 at that time does not match its own per-sentence table, which implies 0.78.
 
-## Scores (tightened prompt, `--no-explain`)
+## Hard set (2026-12-01)
+
+25 new sentences: 17 with errors (5 testing two concepts) and 8 correct ones. The prompt was not changed for them.
+
+| Model | detect | false_pos | missed | fix_exact | fixes on error sentences | concepts strict | concepts lenient | sec/sent | tok/s | layers on GPU |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| mistral-small | 22/25 | **2/8** | 1/17 | 19/25 | 13/17 | **13/17** | **14/17** | 28.5 | 2.7 | 11 of 41 |
+| gemma3:12b | 22/25 | 3/8 | **0/17** | **21/25** | **16/17** | 6/17 | 8/17 | **16.5** | 5.3 | 19 of 49 |
+
+Mean latency without each model's first call (which includes loading) is 27.4 s and 15.1 s. GPU layers are from the Ollama log. Each model was loaded one at a time.
+
+The tag scores are generous to mistral-small by one. On h21 it returned the sentence unchanged, so it counts as a missed error, but the tag in its error list still counts as correct. A tracker that acts only on detected errors would get 12/17 strict and 13/17 lenient. Gemma's scores are not affected in this way.
+
+Failed sentences (not detected or not fixed exactly):
+
+| id | learner sentence or point tested | mistral-small | gemma3:12b |
+| --- | --- | --- | --- |
+| h02 | après qu'elle **est** rentrée (correct) | ✗ changed to "soit" | ✗ changed to "soit" |
+| h11 | Elle s'est **lavé** les cheveux (correct) | ✗ "lavée" | ✗ "lavés" |
+| h14 | Les deux sœurs se sont **parlé** (correct) | ✓ | ✗ "parlées" |
+| h01 | acheté → achetées, beaux → belles | ✗ left "beaux" | ✓ |
+| h03 | a allé → est allée, meilleur → meilleure | ✗ left "a allé" | ✓ |
+| h12 | des bonbons → de bonbons, à le → au | ✗ left "des" in the text, though it listed the fix | ✗ wrote "de bons bonbons" |
+| h21 | si j'aurai → si j'ai | ✗ unchanged, and suggested "aie" | ✓ |
+
+On the 8 correct and 17 error sentences, one sentence is 4 percentage points. Combining both sets (43 sentences) gives 37 exact for mistral-small and 36 for gemma3:12b, with 2 and 4 false positives out of 13. The combined figure includes s16, which shaped the prompt.
+
+## Original set: scores (tightened prompt, `--no-explain`)
 
 | Model | think | detect_acc | false_pos | missed | fix_exact | concept_recall | sec/sent (mean) | tok/s |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -140,14 +168,20 @@ Concept tags missed (expected → got):
    Accuracy was identical in both runs (detect 1.00, fix 0.94, 0 false positives), and s16 is still rewritten to "Elle s'en est souvenue." with or without explanations. The earlier 11-19 result (24.4 s at 2.72 tok/s) fits the same picture: when the machine ran at full speed, no-explain took 24 s, against 32 s with explanations at the same speed, a saving of about 25%. The "halves latency" claim from the 11-19 run was mostly the machine speeding up, since the explained run it was compared with ran at 1.6 tok/s. Concept recall is 0.85 without explanations and 0.77 with them in both pairs of runs. The difference is s04, which is tagged `subjunctive_present` only without explanations. It reproduced at temperature 0, so it looks like a real but tiny effect of the shorter prompt and schema. s03 and s14 are mislabelled in every run. The near-constant cost of correct sentences (about 12 to 16 s at full speed, with almost nothing to generate) points to a fixed per-call cost, most likely processing the long system prompt, which is the next thing to measure.
 11. **The tightened prompt helped mistral-small and did not clearly help the others.** Against the previous rows: gemma3:12b gained s09 and lost s10 (15 of 18 both times). qwen3:8b gained s04 and lost s16 (14 both times), and no longer rewrites s10 but leaves it unfixed. qwen3:4b lost s08 and gained a false positive on s12 (14 → 12). Missed errors rose for 4b (4 → 5) and 8b (2 → 3) and stayed at 1 for gemma. That fits the risk that "change less" wording leads to unchanged output, but explanations were dropped in the same step, so the cause is not isolated. At the same tok/s as on 11-17, mean latency fell from 21.8 to 15.9 s for gemma3:12b and from 8.6 to 6.2 s for qwen3:8b, in line with the saving from dropping explanations (finding 10).
 
+12. **The hard set removed mistral-small's lead on correction.** It fell from 18 of 18 to 19 of 25. Three of its four failures on error sentences are two-error sentences where it left one error in (h01, h03, h12), and the fourth is h21. Gemma3:12b fixed 16 of 17 error sentences. The original set was too easy to separate the two.
+13. **Both models over-correct agreement and mood.** Both added agreement to "Elle s'est lavé les cheveux", where the direct object follows the verb. The original set's version of this trap (s12) caught gemma only, so one trap sentence was not enough. Gemma also added agreement to "se sont parlé". Both changed "après qu'elle est rentrée" to the subjunctive. Standard grammar asks for the indicative there, but the subjunctive is very common in real French, so that one is more forgivable. Without h02, false positives are 1 of 7 for mistral-small and 2 of 7 for gemma3:12b.
+14. **On the hard set, gemma3:12b's tags fall apart.** It often uses `verb_conjugation` for subjunctive and si-clause errors (h07, h21, h23) and for participle agreement (h13), and `contraction_articles` for negation (h10). On h22 it fixed the text but listed no error. Mistral-small's misses are mostly the second error of a two-error sentence (h01, h03), plus h06 (accepted when lenient) and h16, where it tagged "dernière" `gender_agreement` instead of `adjective_agreement`. The set does not accept that overlap.
+
 ## Caveats
 
-- **Small sample.** There are 18 sentences, so one sentence is 5.5 percentage points. Small gaps (4b vs 8b, mistral vs gemma on tags) are noise. The mistral-vs-gemma gap on fixes (18/18 vs 15/18) is only 3 sentences (s10, s12, s17). Mistral's 18 of 18 also includes s16, the failure that shaped the new prompt.
-- **Easy test set.** Every error sentence has exactly one textbook error. Real learner text has several errors at once, plus spelling, punctuation and register.
-- **One run per config** at temperature 0. There is no variance estimate. The latency drift between runs (finding 7) shows that single numbers can move a lot.
-- **Tag grading is strict.** One expected label per sentence, with overlapping labels (finding 4), so concept recall is a lower bound.
-- **Conversation quality is not measured.** This experiment tests correction only. It says nothing about which model gives better tutor replies.
-- **CPU contention is untested.** Running mistral-small (about 14 GB at typical quantization) in the background while Whisper, Piper and a chat model run has not been tried. RAM and CPU sharing could erase the benefit of moving it off the live path, and the slowdown in finding 7 suggests the margin is thin.
+- **Small sample.** The two sets total 43 sentences. A gap of 1 or 2 sentences between models is noise.
+- **The hard set is not neutral.** Claude wrote it after seeing which sentences models failed, so it leans towards known weak spots. It has none of the learner's own mistakes yet. The expected answers have not been checked by a second French speaker.
+- **Exact-match grading.** A valid alternative correction counts as a failure.
+- **One run per config** at temperature 0. There is no variance estimate. Latency drifts between runs (finding 7).
+- **Tag grading** uses one expected label per concept, with a few accepted alternatives (`also_accept`).
+- **Conversation quality is not measured.** This experiment says nothing about which model gives better tutor replies.
+- **Not tested together with speech.** Chat and analysis have been run together (see the 2026-11-26 checks), but not with Whisper or Piper.
+
 
 ## Changes applied to the plan
 
@@ -159,13 +193,13 @@ Concept tags missed (expected → got):
 
 ## Next
 
-1. Review `concepts.json` for overlapping labels (elision vs contraction_articles, quantity_de vs elision, subjunctive vs verb_conjugation) and re-score the existing outputs with equivalent tags allowed.
-2. Add 20 or more new sentences, including multi-error and tricky correct ones, and a few of your own real mistakes. Write them without looking at model outputs, so the prompt isn't tuned on them. Run mistral-small and gemma3:12b on them.
-3. Re-measure qwen3:4b's speed and find out what makes throughput drop (finding 7). Watch CPU temperature and frequency with `sensors` or `turbostat` during a run, and check what else is using the CPU and whether the model is loaded alongside another (`ollama ps`).
-4. Measure how much of the 12 to 16 s floor on correct sentences is prompt processing. Try a shorter system prompt, and check that Ollama reuses the cached prefix between calls.
-5. Repeat each model two or three times, with nothing else running, to get latency and accuracy variance.
-6. Measure mistral-small and a chat model running together on this machine.
-7. Optional: re-run thinking mode for qwen3:4b on the clean prompt, to confirm finding 6.
+1. Run mistral-small and gemma3:12b on the CPU only (`num_gpu: 0`) while a chat model (qwen3:8b) uses the GPU. Gemma's speed advantage may shrink or grow without the GPU, and that could decide between them.
+2. Judge qwen3:8b's French over a few 10-turn conversations, since qwen3:4b is unfit for chat as configured.
+3. Update `planning.md` with the chat model and the hard-set caveats (plan mode).
+4. Guard against false positives: try showing a correction only when two checks agree (for example both models), and measure what that loses.
+5. Add the learner's own mistakes and more agreement traps to the hard set, without changing the prompt to fit them.
+6. Repeat the runs to get accuracy and latency variance.
+
 
 ## Checks on 2026-11-26
 

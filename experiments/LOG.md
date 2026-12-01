@@ -11,6 +11,16 @@ One entry per experiment, newest first. Keep entries short. The important line i
 **Next:**
 -->
 
+## 2026-12-01 — 01 LLM: harder held-out sentences, mistral-small vs gemma3:12b
+**Question:** Does mistral-small's 18/18 hold up on harder sentences it hasn't shaped?
+**Setup:** `test_sentences_hard.jsonl` (25: 17 with errors, 8 correct), tightened prompt unchanged, `--no-explain`, no thinking, temperature 0, one run, `powersave`. One model at a time; GPU layers: mistral-small 11/41, gemma3:12b 19/49. Raw output: `01-llm-correction/results/08_hard_set_mistral_gemma.jsonl`.
+**Result:**
+- mistral-small: exact 19/25 (errors 13/17), false positives 2/8, missed 1/17, tags 13/17 strict and 14/17 lenient (one of them on a missed error), 28.5 s per sentence.
+- gemma3:12b: exact 21/25 (errors 16/17), false positives 3/8, missed 0/17, tags 6/17 and 8/17, 16.5 s.
+- Both wrongly added agreement to "Elle s'est lavé les cheveux". Neither is safe to show a learner unchecked.
+**Changes to plan:** pending. mistral-small stays for now (tags, fewer false positives), but §2 should no longer say it simply corrects better, and its caveat about 18 easy sentences is out of date.
+**Next:** CPU-only analysis with a chat model on the GPU; judge qwen3:8b conversations; then update the plan.
+
 ## 2026-11-26 — 01 LLM: two models loaded together, and lenient tag scoring
 **Question:** Does chat stay usable while error analysis runs, and how many tag misses are only label overlap?
 **Setup:** `contention.py` (qwen3:4b chat, mistral-small analysis, 6 turns per phase), short Ollama probes, `run_eval.py --rescore` on saved outputs (new `also_accept` field in the test sentences). Method and full tables: `01-llm-correction/results/analysis.md`. Ollama 0.32.1, `powersave` governor, one run.

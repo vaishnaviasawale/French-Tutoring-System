@@ -19,6 +19,7 @@ Also worth trying: `qwen3:14b`, `mistral-small` (Mistral is a French company), a
 ## Files
 
 - `test_sentences.jsonl`: gold data. **Add your own real mistakes here.** They're worth more than the made-up ones. Some sentences are deliberately correct (e.g. `s12`, a trap for over-correction). `also_accept` lists tags that are just as right as the expected one.
+- `test_sentences_hard.jsonl`: a harder held-out set (multiple errors, tricky correct sentences). Run it with `--data`. Don't tune the prompt on it.
 - `concepts.json`: the tag set the model must choose from. It's the seed for `data/concepts_seed.json` later.
 - `run_eval.py`: runs every model on every sentence and prints a summary table. Full outputs, including explanations, go to `results/`.
 - `contention.py`: times chat replies with and without a second model analysing sentences, and logs free RAM.

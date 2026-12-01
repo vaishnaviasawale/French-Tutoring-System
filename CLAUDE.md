@@ -12,11 +12,12 @@ A fully local, adaptive French tutor (conversation, pronunciation, writing, spac
 - Lint and format: `uv run ruff check --fix . && uv run ruff format .`
 
 ## Conventions
-- Python 3.12 only. Torch is CPU-only because there is no NVIDIA GPU, so don't add CUDA wheels.
+- Python 3.12 only. Torch stays CPU-only, so don't add CUDA wheels.
+- The laptop has an NVIDIA RTX 1000 Ada GPU (6 GB, open-source `nouveau` driver). Ollama uses it through Vulkan, so LLMs can run partly or fully on it. How much of a model fits depends on what else is loaded.
 - Manage dependencies with uv (`uv add`), never `pip install`. Put new dependencies in the right group.
 - Line length is 120 (`pyproject.toml`). Ruff is the linter and formatter. A hook runs it after every Python edit and before `git commit`, so don't fight it. `.flake8` is legacy.
 - Everything must run offline once models are downloaded. Don't add a cloud API call without asking.
-- Local models (Ollama, whisper, Piper) are the default. Report latency on CPU, because speed is a real constraint.
+- Local models (Ollama, whisper, Piper) are the default. Report latency, and say what ran on the GPU (`ollama ps`), because speed is a real constraint.
 
 ## Working with Claude here
 - Use plan mode for anything that touches more than one track or `planning.md`.

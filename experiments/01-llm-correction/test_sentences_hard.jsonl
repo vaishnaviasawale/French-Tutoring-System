@@ -1,0 +1,25 @@
+{"id": "h01", "text": "Les fleurs que j'ai acheté sont très beaux.", "has_error": true, "corrected": "Les fleurs que j'ai achetées sont très belles.", "concepts": ["past_participle_agreement", "adjective_agreement"]}
+{"id": "h02", "text": "Nous avons dîné chez Marie après qu'elle est rentrée.", "has_error": false, "corrected": "Nous avons dîné chez Marie après qu'elle est rentrée.", "concepts": []}
+{"id": "h03", "text": "Hier, ma sœur a allé au parc avec sa meilleur amie.", "has_error": true, "corrected": "Hier, ma sœur est allée au parc avec sa meilleure amie.", "concepts": ["verb_conjugation", "adjective_agreement"]}
+{"id": "h04", "text": "Je vais à les États-Unis en juin.", "has_error": true, "corrected": "Je vais aux États-Unis en juin.", "concepts": ["contraction_articles"], "also_accept": {"contraction_articles": ["prepositions_places"]}}
+{"id": "h05", "text": "Ce n'est pas du vin, c'est du jus de raisin.", "has_error": false, "corrected": "Ce n'est pas du vin, c'est du jus de raisin.", "concepts": []}
+{"id": "h06", "text": "Mon frère habite à le Canada depuis trois ans.", "has_error": true, "corrected": "Mon frère habite au Canada depuis trois ans.", "concepts": ["prepositions_places"], "also_accept": {"prepositions_places": ["contraction_articles"]}}
+{"id": "h07", "text": "Bien qu'il est fatigué, il continue à travailler.", "has_error": true, "corrected": "Bien qu'il soit fatigué, il continue à travailler.", "concepts": ["subjunctive_present"]}
+{"id": "h08", "text": "Les pommes que j'ai mangées étaient délicieuses.", "has_error": false, "corrected": "Les pommes que j'ai mangées étaient délicieuses.", "concepts": []}
+{"id": "h09", "text": "C'est la ville que je suis né.", "has_error": true, "corrected": "C'est la ville où je suis né.", "concepts": ["relative_pronouns"]}
+{"id": "h10", "text": "Il n'y a plus du lait dans le frigo.", "has_error": true, "corrected": "Il n'y a plus de lait dans le frigo.", "concepts": ["partitive_negation"]}
+{"id": "h11", "text": "Elle s'est lavé les cheveux avant de partir.", "has_error": false, "corrected": "Elle s'est lavé les cheveux avant de partir.", "concepts": []}
+{"id": "h12", "text": "J'ai mangé trop des bonbons et maintenant j'ai mal à le ventre.", "has_error": true, "corrected": "J'ai mangé trop de bonbons et maintenant j'ai mal au ventre.", "concepts": ["quantity_de", "contraction_articles"], "also_accept": {"quantity_de": ["contraction_articles"]}}
+{"id": "h13", "text": "Paul et moi, nous nous sommes promené dans la vieux ville.", "has_error": true, "corrected": "Paul et moi, nous nous sommes promenés dans la vieille ville.", "concepts": ["past_participle_agreement", "adjective_agreement"]}
+{"id": "h14", "text": "Les deux sœurs se sont parlé pendant des heures.", "has_error": false, "corrected": "Les deux sœurs se sont parlé pendant des heures.", "concepts": []}
+{"id": "h15", "text": "Quand je suis sorti de la maison, il pleut beaucoup.", "has_error": true, "corrected": "Quand je suis sorti de la maison, il pleuvait beaucoup.", "concepts": ["passe_compose_vs_imparfait"]}
+{"id": "h16", "text": "L'année dernier, j'ai visiter Marseille.", "has_error": true, "corrected": "L'année dernière, j'ai visité Marseille.", "concepts": ["adjective_agreement", "verb_conjugation"], "also_accept": {"verb_conjugation": ["spelling"]}}
+{"id": "h17", "text": "Je ne bois pas de café, mais j'adore le thé.", "has_error": false, "corrected": "Je ne bois pas de café, mais j'adore le thé.", "concepts": []}
+{"id": "h18", "text": "Mes parents veulent que je fais mes devoirs avant le dîner.", "has_error": true, "corrected": "Mes parents veulent que je fasse mes devoirs avant le dîner.", "concepts": ["subjunctive_present"]}
+{"id": "h19", "text": "Le fille de mon voisin joue très bien de la piano.", "has_error": true, "corrected": "La fille de mon voisin joue très bien du piano.", "concepts": ["gender_agreement"]}
+{"id": "h20", "text": "Elle est partie sans que je m'en aperçoive.", "has_error": false, "corrected": "Elle est partie sans que je m'en aperçoive.", "concepts": []}
+{"id": "h21", "text": "Je t'appellerai si j'aurai le temps.", "has_error": true, "corrected": "Je t'appellerai si j'ai le temps.", "concepts": ["si_clause_conditional"]}
+{"id": "h22", "text": "Voici les photos que nous avons pris à Nice.", "has_error": true, "corrected": "Voici les photos que nous avons prises à Nice.", "concepts": ["past_participle_agreement"]}
+{"id": "h23", "text": "Si tu aurais appelé, je serais venu t'aider.", "has_error": true, "corrected": "Si tu avais appelé, je serais venu t'aider.", "concepts": ["si_clause_conditional"]}
+{"id": "h24", "text": "Il me manque un stylo, tu peux me prêter le tien ?", "has_error": false, "corrected": "Il me manque un stylo, tu peux me prêter le tien ?", "concepts": []}
+{"id": "h25", "text": "Les enfants joue dans le jardin pendant que leur mère prépare le repas.", "has_error": true, "corrected": "Les enfants jouent dans le jardin pendant que leur mère prépare le repas.", "concepts": ["verb_conjugation"]}
