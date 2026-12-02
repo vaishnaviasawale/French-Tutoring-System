@@ -11,6 +11,29 @@ One entry per experiment, newest first. Keep entries short. The important line i
 **Next:**
 -->
 
+## 2026-12-02 — 01 LLM: blind judging of chat models, qwen3:8b vs gemma3:12b
+**Question:** Which chat model writes better tutor replies, and how fast is it with mistral-small analysing on the CPU only?
+**Setup:** `chat_eval.py`, 8 scripted conversations of 6 turns (48 replies per model), thinking off, temperature 0.7, seed 42, one run, `powersave`. Judged by Claude with labels shuffled, against `chat_rubric.md` (fixed beforehand); reply style may still have hinted at the model. Outputs and `scores.tsv`: `01-llm-correction/results/chat-20261202-224747/`. Speed under load: `contention.py --analysis-num-gpu 0`, short single-turn prompts, 6 turns per phase.
+**Result:**
+
+| Replies failing (of 48) | qwen3:8b | gemma3:12b |
+|---|---|---|
+| French error | 6 | 3 |
+| Conversation (ignores, misreads, wrong facts) | 12 | 3 |
+| Unnatural phrase | 7 | 3 |
+| Too long or unspeakable | 3 | 7 |
+| Teaching | 1 | 1 |
+| Level | 0 | 1 |
+
+- 5 of qwen3:8b's 6 French errors are one non-word, "asimerait" (for "aimerais"), repeated through a conversation. Two further unsure ones are not counted.
+- By the preset rule (a gap of 3 or fewer) French errors are a tie, though qwen3:8b alone is over the 10% bar. gemma3:12b is clearly better at following the conversation.
+- Neither leaked English reasoning. Neither reliably got the learner to practise the weak concept named in the prompt. Both praised "Si j'aurais ..." or the way it used the conditional.
+- First sentence, in the conversations (median): qwen3:8b 1.1 s, gemma3:12b 4.5 s. GPU share: 77% and 46%.
+- **CPU-only analysis does not protect chat speed.** While mistral-small ran: qwen3:8b 15.0 → 1.4 tok/s, first sentence 1.5 → 10.4 s; gemma3:12b 6.4 → 0.3 tok/s, 3.9 → 44.9 s. GPU shares did not change. Free RAM fell to 1.8 GB and swap reached 8.6 GB. CPU contention and swapping are the likely causes, not isolated.
+
+**Changes to plan:** proposed, not yet applied: gemma3:12b as the provisional chat model (§1, §2, §9); error analysis at the end of the session only, not in the background (§2, §5).
+**Next:** shorten gemma3:12b's replies and make the weak-concept instruction work (then re-judge on new scenarios); measure with whisper and Piper.
+
 ## 2026-12-01 — 01 LLM: harder held-out sentences, mistral-small vs gemma3:12b
 **Question:** Does mistral-small's 18/18 hold up on harder sentences it hasn't shaped?
 **Setup:** `test_sentences_hard.jsonl` (25: 17 with errors, 8 correct), tightened prompt unchanged, `--no-explain`, no thinking, temperature 0, one run, `powersave`. One model at a time; GPU layers: mistral-small 11/41, gemma3:12b 19/49. Raw output: `01-llm-correction/results/08_hard_set_mistral_gemma.jsonl`.

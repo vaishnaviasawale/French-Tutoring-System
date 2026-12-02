@@ -75,7 +75,7 @@ def build_schema(explain: bool) -> dict:
     return {**SCHEMA, "properties": {**SCHEMA["properties"], "errors": {"type": "array", "items": items}}}
 
 
-def chat(model: str, sentence: str, think: bool, explain: bool) -> tuple[dict, bool]:
+def chat(model: str, sentence: str, think: bool, explain: bool, options: dict | None = None) -> tuple[dict, bool]:
     """Return (response, think_applied). think_applied is False if the model rejected the flag."""
     body = {
         "model": model,
@@ -86,7 +86,7 @@ def chat(model: str, sentence: str, think: bool, explain: bool) -> tuple[dict, b
         "format": build_schema(explain),
         "stream": False,
         "think": think,
-        "options": {"temperature": 0, "num_predict": 2048},
+        "options": {"temperature": 0, "num_predict": 2048, **(options or {})},
     }
     try:
         return _post(body), think

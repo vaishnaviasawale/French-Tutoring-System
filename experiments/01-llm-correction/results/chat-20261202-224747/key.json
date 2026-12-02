@@ -1,0 +1,1535 @@
+{
+ "options": {
+  "temperature": 0.7,
+  "seed": 42,
+  "num_predict": 300
+ },
+ "labels": {
+  "weekend": {
+   "A": "qwen3:8b",
+   "B": "gemma3:12b"
+  },
+  "food": {
+   "A": "gemma3:12b",
+   "B": "qwen3:8b"
+  },
+  "travel": {
+   "A": "qwen3:8b",
+   "B": "gemma3:12b"
+  },
+  "work": {
+   "A": "qwen3:8b",
+   "B": "gemma3:12b"
+  },
+  "family": {
+   "A": "gemma3:12b",
+   "B": "qwen3:8b"
+  },
+  "shop": {
+   "A": "qwen3:8b",
+   "B": "gemma3:12b"
+  },
+  "film": {
+   "A": "qwen3:8b",
+   "B": "gemma3:12b"
+  },
+  "plans": {
+   "A": "qwen3:8b",
+   "B": "gemma3:12b"
+  }
+ },
+ "loaded": {
+  "qwen3:8b": {
+   "models": {
+    "qwen3:8b": "6.0 GB, 77% GPU"
+   },
+   "ram_available_gb": 17.3,
+   "swap_used_gb": 0.0
+  },
+  "gemma3:12b": {
+   "models": {
+    "gemma3:12b": "8.1 GB, 46% GPU"
+   },
+   "ram_available_gb": 17.4,
+   "swap_used_gb": 0.0
+  }
+ },
+ "runs": {
+  "qwen3:8b": {
+   "weekend": [
+    {
+     "learner": "Bonjour ! Ce week-end je suis allé à la plage avec mes amis.",
+     "first_word_s": 0.9439385259997835,
+     "first_sentence_s": 1.225537857999825,
+     "done_reason": "stop",
+     "total_s": 1.8359724019996975,
+     "load_s": 0.132965493,
+     "tok_per_s": 15.695665529852034,
+     "reply": "C’est sympa ! Tu as bien aimé la plage ?",
+     "models": {
+      "qwen3:8b": "6.0 GB, 77% GPU"
+     },
+     "ram_available_gb": 17.3,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Il faisait beau et nous avons nagé. Après, nous mangeons une glace.",
+     "first_word_s": 0.5742798410001342,
+     "first_sentence_s": 0.9534296359997825,
+     "done_reason": "stop",
+     "total_s": 1.6460705539998344,
+     "load_s": 0.137781575,
+     "tok_per_s": 14.931404195911222,
+     "reply": "C’est bien décrit ! Et vous avez eu chaud à la plage ?",
+     "models": {
+      "qwen3:8b": "6.0 GB, 77% GPU"
+     },
+     "ram_available_gb": 17.3,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "La glace était à la fraise. J'ai beaucoup aimé.",
+     "first_word_s": 0.4672434210001484,
+     "first_sentence_s": 0.8131242180002118,
+     "done_reason": "stop",
+     "total_s": 1.5490256140001293,
+     "load_s": 0.134158653,
+     "tok_per_s": 14.789043537095543,
+     "reply": "C’est délicieux ! Tu as mangé toute la glace ?",
+     "models": {
+      "qwen3:8b": "6.0 GB, 77% GPU"
+     },
+     "ram_available_gb": 17.3,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Sorry, what does your last question mean?",
+     "first_word_s": 0.4556612020001012,
+     "first_sentence_s": 1.6207392849996722,
+     "done_reason": "stop",
+     "total_s": 1.6973630379998212,
+     "load_s": 0.138867505,
+     "tok_per_s": 14.495274540499796,
+     "reply": "Tu as mangé toute la glace ou tu as laissé un peu ?",
+     "models": {
+      "qwen3:8b": "6.0 GB, 77% GPU"
+     },
+     "ram_available_gb": 17.3,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Ah d'accord. Oui.",
+     "first_word_s": 0.4413875420000295,
+     "first_sentence_s": 0.6610980399996151,
+     "done_reason": "stop",
+     "total_s": 1.539862164999704,
+     "load_s": 0.12704043,
+     "tok_per_s": 14.568180907670511,
+     "reply": "C’est bien ! Tu as eu la glace toute fraîche ?",
+     "models": {
+      "qwen3:8b": "6.0 GB, 77% GPU"
+     },
+     "ram_available_gb": 17.3,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Et toi, qu'est-ce que tu as fait ce week-end ?",
+     "first_word_s": 0.4408971709999605,
+     "first_sentence_s": 1.1127106559997628,
+     "done_reason": "stop",
+     "total_s": 1.9668664379996699,
+     "load_s": 0.122455626,
+     "tok_per_s": 14.421841485607002,
+     "reply": "J’ai passé mon week-end à la maison. Et toi, tu as fait quelque chose de spécial ?",
+     "models": {
+      "qwen3:8b": "6.0 GB, 77% GPU"
+     },
+     "ram_available_gb": 17.3,
+     "swap_used_gb": 0.0
+    }
+   ],
+   "food": [
+    {
+     "learner": "J'aime cuisiner, mais je ne mange pas de la viande.",
+     "first_word_s": 0.47022127799982627,
+     "first_sentence_s": 0.9651641369996469,
+     "done_reason": "stop",
+     "total_s": 1.5224584699999468,
+     "load_s": 0.126779385,
+     "tok_per_s": 15.20411043125509,
+     "reply": "C’est sympa de cuisiner! Tu manges des légumes?",
+     "models": {
+      "qwen3:8b": "6.0 GB, 77% GPU"
+     },
+     "ram_available_gb": 17.2,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Je fais souvent des pâtes avec des légumes.",
+     "first_word_s": 0.4513404670001364,
+     "first_sentence_s": 0.6549603819998993,
+     "done_reason": "stop",
+     "total_s": 1.5536722480001117,
+     "load_s": 0.132145365,
+     "tok_per_s": 15.418731945345131,
+     "reply": "C’est bien! Tu manges des pâtes avec des légumes?",
+     "models": {
+      "qwen3:8b": "6.0 GB, 77% GPU"
+     },
+     "ram_available_gb": 17.2,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Tu peux me donner une recette très simple ?",
+     "first_word_s": 0.44462672100007694,
+     "first_sentence_s": 0.5922486979998212,
+     "done_reason": "stop",
+     "total_s": 1.6968076839998503,
+     "load_s": 0.128465048,
+     "tok_per_s": 14.37157876583269,
+     "reply": "Bien sûr! Tu veux une recette de pâtes aux légumes?",
+     "models": {
+      "qwen3:8b": "6.0 GB, 77% GPU"
+     },
+     "ram_available_gb": 17.2,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Je ne comprends pas. Plus simple, s'il te plaît.",
+     "first_word_s": 0.4559541500002524,
+     "first_sentence_s": 0.6752599700002975,
+     "done_reason": "stop",
+     "total_s": 1.6287286810002115,
+     "load_s": 0.124556419,
+     "tok_per_s": 14.49919358896833,
+     "reply": "D’accord! Une recette de pâtes avec du fromage?",
+     "models": {
+      "qwen3:8b": "6.0 GB, 77% GPU"
+     },
+     "ram_available_gb": 17.2,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "C'est quoi « une casserole » ?",
+     "first_word_s": 0.45276702399996793,
+     "first_sentence_s": 1.5345519970001078,
+     "done_reason": "stop",
+     "total_s": 2.4749366300002293,
+     "load_s": 0.134544988,
+     "tok_per_s": 14.336988441421042,
+     "reply": "Une casserole est une grande poêle ou une marmite. Tu as déjà vu une casserole dans la cuisine?",
+     "models": {
+      "qwen3:8b": "6.0 GB, 77% GPU"
+     },
+     "ram_available_gb": 17.3,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Merci ! Je vais essayer ce soir.",
+     "first_word_s": 0.45719110599975465,
+     "first_sentence_s": 0.8276301359996978,
+     "done_reason": "stop",
+     "total_s": 1.7965090489997237,
+     "load_s": 0.127214824,
+     "tok_per_s": 14.189163959523542,
+     "reply": "Tu es très courageux! Tu m’envoies une photo de ton plat?",
+     "models": {
+      "qwen3:8b": "6.0 GB, 77% GPU"
+     },
+     "ram_available_gb": 17.3,
+     "swap_used_gb": 0.0
+    }
+   ],
+   "travel": [
+    {
+     "learner": "L'été prochain, je veux aller à la France.",
+     "first_word_s": 0.48621694299981755,
+     "first_sentence_s": 0.7691883299999063,
+     "done_reason": "stop",
+     "total_s": 1.4057044249998398,
+     "load_s": 0.133562211,
+     "tok_per_s": 15.214695657182478,
+     "reply": "C’est génial ! Tu as déjà visité la France ?",
+     "models": {
+      "qwen3:8b": "6.0 GB, 77% GPU"
+     },
+     "ram_available_gb": 17.2,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Je voudrais visiter Lyon. C'est la capitale de la France, non ?",
+     "first_word_s": 0.46222861100022783,
+     "first_sentence_s": 1.301704871000311,
+     "done_reason": "stop",
+     "total_s": 2.54458684500014,
+     "load_s": 0.134593688,
+     "tok_per_s": 14.407007568481308,
+     "reply": "Non, Lyon n’est pas la capitale de la France. La capitale est Paris. Tu asimerait visiter quoi à Lyon ?",
+     "models": {
+      "qwen3:8b": "6.0 GB, 77% GPU"
+     },
+     "ram_available_gb": 17.2,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Combien de temps faut-il en train depuis Paris ?",
+     "first_word_s": 0.46639810500028034,
+     "first_sentence_s": 1.773186060000171,
+     "done_reason": "stop",
+     "total_s": 2.6373619910000343,
+     "load_s": 0.132880369,
+     "tok_per_s": 14.281239058728142,
+     "reply": "En train, cela prend environ 1 heure 30 pour aller de Paris à Lyon. Tu asimerait prendre le train ou le bus ?",
+     "models": {
+      "qwen3:8b": "6.0 GB, 77% GPU"
+     },
+     "ram_available_gb": 17.2,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Après, peut-être je vais en Japon.",
+     "first_word_s": 0.45984082299992224,
+     "first_sentence_s": 0.9025826960000813,
+     "done_reason": "stop",
+     "total_s": 1.6868539600000076,
+     "load_s": 0.123453441,
+     "tok_per_s": 14.670082079109232,
+     "reply": "C’est une bonne idée ! Tu asimerait visiter Tokyo ou Kyoto ?",
+     "models": {
+      "qwen3:8b": "6.0 GB, 77% GPU"
+     },
+     "ram_available_gb": 17.2,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Qu'est-ce que je dois mettre dans ma valise ?",
+     "first_word_s": 0.4634530030002679,
+     "first_sentence_s": 2.2673205080000116,
+     "done_reason": "stop",
+     "total_s": 3.4243922220002787,
+     "load_s": 0.130911984,
+     "tok_per_s": 14.183400828310608,
+     "reply": "Tu dois mettre des vêtements légers, des chaussures confortables et peut-être un parapluie. Tu asimerait que je te donne des conseils pour le Japon ?",
+     "models": {
+      "qwen3:8b": "6.0 GB, 77% GPU"
+     },
+     "ram_available_gb": 17.2,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "How do I say 'I can't wait' in French?",
+     "first_word_s": 0.5517273999998906,
+     "first_sentence_s": 1.2682378449999305,
+     "done_reason": "stop",
+     "total_s": 2.162792513999648,
+     "load_s": 0.122604748,
+     "tok_per_s": 14.274126532063722,
+     "reply": "Tu dis « J’ai hâte » en français. Tu asimerait que je te donne un exemple ?",
+     "models": {
+      "qwen3:8b": "6.0 GB, 77% GPU"
+     },
+     "ram_available_gb": 17.2,
+     "swap_used_gb": 0.0
+    }
+   ],
+   "work": [
+    {
+     "learner": "Mon travail est intéressant mais je suis très fatigué.",
+     "first_word_s": 0.8097169960001338,
+     "first_sentence_s": 1.7028691659998003,
+     "done_reason": "stop",
+     "total_s": 2.2188731679998455,
+     "load_s": 0.131516301,
+     "tok_per_s": 14.187687499157606,
+     "reply": "Tu as raison, le travail peut être épuisant. Tu as besoin de repos ?",
+     "models": {
+      "qwen3:8b": "6.0 GB, 77% GPU"
+     },
+     "ram_available_gb": 17.1,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Je travaille dix heures par jour et mon chef n'est pas gentil.",
+     "first_word_s": 0.496488367999973,
+     "first_sentence_s": 0.8527009940003154,
+     "done_reason": "stop",
+     "total_s": 1.9156690100003289,
+     "load_s": 0.153689185,
+     "tok_per_s": 14.80005130684453,
+     "reply": "C’est beaucoup de travail… Et ton chef, il te donne des ordres sans sourire ?",
+     "models": {
+      "qwen3:8b": "6.0 GB, 77% GPU"
+     },
+     "ram_available_gb": 17.0,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Qu'est-ce que je dois faire ?",
+     "first_word_s": 0.4528413940001883,
+     "first_sentence_s": 1.3315651370003252,
+     "done_reason": "stop",
+     "total_s": 2.5129249210003763,
+     "load_s": 0.134035112,
+     "tok_per_s": 14.075893333851068,
+     "reply": "Tu as besoin de parler à quelqu’un de confiance. Tu veux que je t’aide à réfléchir ?",
+     "models": {
+      "qwen3:8b": "6.0 GB, 77% GPU"
+     },
+     "ram_available_gb": 17.1,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Il faut que je parle avec lui, mais j'ai peur.",
+     "first_word_s": 0.5863203489998341,
+     "first_sentence_s": 1.1759246279998479,
+     "done_reason": "stop",
+     "total_s": 2.0044147769999654,
+     "load_s": 0.149543297,
+     "tok_per_s": 14.104412142206325,
+     "reply": "C’est normal de se sentir intimidé. Tu as peur de quoi, exactement ?",
+     "models": {
+      "qwen3:8b": "6.0 GB, 77% GPU"
+     },
+     "ram_available_gb": 17.1,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Est-ce que ma dernière phrase était correcte ?",
+     "first_word_s": 0.4400605830001041,
+     "first_sentence_s": 1.0435089840002547,
+     "done_reason": "stop",
+     "total_s": 2.9286619290001,
+     "load_s": 0.12398644,
+     "tok_per_s": 14.061849639454175,
+     "reply": "Oui, ta phrase est correcte. Tu as bien utilisé le subjonctif après « il faut que ». Tu as peur de quoi, exactement ?",
+     "models": {
+      "qwen3:8b": "6.0 GB, 77% GPU"
+     },
+     "ram_available_gb": 17.2,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Parlons d'autre chose. Tu aimes la musique ?",
+     "first_word_s": 0.5928609420002431,
+     "first_sentence_s": 1.2627918279999903,
+     "done_reason": "stop",
+     "total_s": 2.2039258350000637,
+     "load_s": 0.143787849,
+     "tok_per_s": 13.653258132842478,
+     "reply": "Oui, j’aime beaucoup la musique. Tu préfères la musique classique ou moderne ?",
+     "models": {
+      "qwen3:8b": "6.0 GB, 77% GPU"
+     },
+     "ram_available_gb": 17.0,
+     "swap_used_gb": 0.0
+    }
+   ],
+   "family": [
+    {
+     "learner": "J'ai une petit sœur et deux frères.",
+     "first_word_s": 0.5159863879998738,
+     "first_sentence_s": 1.2596361869996144,
+     "done_reason": "stop",
+     "total_s": 2.8984509679999064,
+     "load_s": 0.166046335,
+     "tok_per_s": 14.2688374884328,
+     "reply": "Tu as une petite sœur et deux frères ? C’est mignon ! Tu as des frères et sœurs plus âgés ou plus jeunes ?",
+     "models": {
+      "qwen3:8b": "6.0 GB, 77% GPU"
+     },
+     "ram_available_gb": 17.0,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Ma sœur est très intelligent. Elle a huit ans.",
+     "first_word_s": 0.594414431000132,
+     "first_sentence_s": 1.5015062639999996,
+     "done_reason": "stop",
+     "total_s": 3.337228417999995,
+     "load_s": 0.157099503,
+     "tok_per_s": 13.485930893716287,
+     "reply": "Ta sœur est très intelligente, c’est génial ! Elle a huit ans, alors elle est encore jeune. Tu l’as déjà emmenée en voyage ?",
+     "models": {
+      "qwen3:8b": "6.0 GB, 77% GPU"
+     },
+     "ram_available_gb": 16.9,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Elle aime les chats, mais nous n'avons pas un chat.",
+     "first_word_s": 0.6069168320000244,
+     "first_sentence_s": 1.4859057570001823,
+     "done_reason": "stop",
+     "total_s": 2.235272385999906,
+     "load_s": 0.173774884,
+     "tok_per_s": 14.126262995394223,
+     "reply": "C’est dommage, tu aurais pu avoir un chat ! Tu as des animaux à la maison ?",
+     "models": {
+      "qwen3:8b": "6.0 GB, 77% GPU"
+     },
+     "ram_available_gb": 17.0,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Mes frères habitent à Canada.",
+     "first_word_s": 0.4696054410001125,
+     "first_sentence_s": 0.9746931900003801,
+     "done_reason": "stop",
+     "total_s": 1.7515379770002255,
+     "load_s": 0.139883002,
+     "tok_per_s": 14.044987656016405,
+     "reply": "Tes frères habitent au Canada ? C’est loin ! Tu les vois souvent ?",
+     "models": {
+      "qwen3:8b": "6.0 GB, 77% GPU"
+     },
+     "ram_available_gb": 16.8,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Ils me manquent beaucoup.",
+     "first_word_s": 0.4797961409999516,
+     "first_sentence_s": 1.0853284069999063,
+     "done_reason": "stop",
+     "total_s": 1.602358353999989,
+     "load_s": 0.154017477,
+     "tok_per_s": 14.245952813842791,
+     "reply": "C’est normal, ils te manquent. Tu les appelles souvent ?",
+     "models": {
+      "qwen3:8b": "6.0 GB, 77% GPU"
+     },
+     "ram_available_gb": 16.9,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Peux-tu me poser une question difficile ?",
+     "first_word_s": 0.44815319300005285,
+     "first_sentence_s": 1.339033911000115,
+     "done_reason": "stop",
+     "total_s": 1.4145628510000279,
+     "load_s": 0.13047096,
+     "tok_per_s": 14.492318553583795,
+     "reply": "Pourquoi est-ce que tu as envie de les voir ?",
+     "models": {
+      "qwen3:8b": "6.0 GB, 77% GPU"
+     },
+     "ram_available_gb": 17.0,
+     "swap_used_gb": 0.0
+    }
+   ],
+   "shop": [
+    {
+     "learner": "On joue un jeu : tu es vendeuse dans une boulangerie et je suis le client. Commence !",
+     "first_word_s": 0.4881832820001364,
+     "first_sentence_s": 0.564051954000206,
+     "done_reason": "stop",
+     "total_s": 1.8146842470000593,
+     "load_s": 0.124966304,
+     "tok_per_s": 15.065175716443262,
+     "reply": "Bonjour ! Bienvenue dans notre boulangerie. Que puis-je vous offrir ?",
+     "models": {
+      "qwen3:8b": "6.0 GB, 77% GPU"
+     },
+     "ram_available_gb": 16.9,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Je voudrais un baguette et deux croissants.",
+     "first_word_s": 0.45802543400031936,
+     "first_sentence_s": 0.6741757370000414,
+     "done_reason": "stop",
+     "total_s": 2.1803248240003086,
+     "load_s": 0.134109728,
+     "tok_per_s": 14.515743194438961,
+     "reply": "Très bien ! Une baguette et deux croissants. C’est pour aujourd’hui ou pour demain ?",
+     "models": {
+      "qwen3:8b": "6.0 GB, 77% GPU"
+     },
+     "ram_available_gb": 17.0,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "C'est combien ?",
+     "first_word_s": 0.44954934499992305,
+     "first_sentence_s": 1.8200395329999992,
+     "done_reason": "stop",
+     "total_s": 3.513833722999607,
+     "load_s": 0.132789905,
+     "tok_per_s": 14.03130481998162,
+     "reply": "Une baguette à 1,50 euro, un croissant à 1 euro. Au total, 4,50 euros. Vous voulez payer en espèces ou en carte ?",
+     "models": {
+      "qwen3:8b": "6.0 GB, 77% GPU"
+     },
+     "ram_available_gb": 17.4,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Oh, c'est trop cher ! Vous avez quelque chose moins cher ?",
+     "first_word_s": 0.5561576059999425,
+     "first_sentence_s": 1.2741971069999636,
+     "done_reason": "stop",
+     "total_s": 2.656307694000134,
+     "load_s": 0.125469528,
+     "tok_per_s": 14.28642180374647,
+     "reply": "Désolée, c’est le prix normal. Vous avez une préférence pour un pain de campagne ou un pain au chocolat ?",
+     "models": {
+      "qwen3:8b": "6.0 GB, 77% GPU"
+     },
+     "ram_available_gb": 17.5,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Je cherche aussi le gâteau que vous m'avez parlé hier.",
+     "first_word_s": 0.5569663189999119,
+     "first_sentence_s": 0.7052646379997896,
+     "done_reason": "stop",
+     "total_s": 3.1740128699998422,
+     "load_s": 0.136040987,
+     "tok_per_s": 14.13690021335257,
+     "reply": "Ah oui ! Le gâteau que je vous ai montré hier, c’est le gâteau aux pommes. Vous le voulez avec la crème ou sans ?",
+     "models": {
+      "qwen3:8b": "6.0 GB, 77% GPU"
+     },
+     "ram_available_gb": 17.5,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Au revoir, bonne journée !",
+     "first_word_s": 0.5770123950001107,
+     "first_sentence_s": 0.7915996149999955,
+     "done_reason": "stop",
+     "total_s": 2.24864640099986,
+     "load_s": 0.139152701,
+     "tok_per_s": 14.355062911063209,
+     "reply": "Bonne journée ! À bientôt dans notre boulangerie. Vous reviendrez demain ?",
+     "models": {
+      "qwen3:8b": "6.0 GB, 77% GPU"
+     },
+     "ram_available_gb": 17.5,
+     "swap_used_gb": 0.0
+    }
+   ],
+   "film": [
+    {
+     "learner": "Hier soir, j'ai regardé un film français.",
+     "first_word_s": 0.48391762599976573,
+     "first_sentence_s": 0.7769154509996952,
+     "done_reason": "stop",
+     "total_s": 1.5545966239997142,
+     "load_s": 0.129838284,
+     "tok_per_s": 14.009068550116574,
+     "reply": "C’est génial ! Quel film as-tu regardé ?",
+     "models": {
+      "qwen3:8b": "6.0 GB, 77% GPU"
+     },
+     "ram_available_gb": 17.3,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Je ne me souviens pas le titre. Il y avait une fille qui travaille dans un café à Paris.",
+     "first_word_s": 0.4611567799997829,
+     "first_sentence_s": 1.2198355539999284,
+     "done_reason": "stop",
+     "total_s": 1.983898846000102,
+     "load_s": 0.134170874,
+     "tok_per_s": 14.439807661761945,
+     "reply": "C’est un film très connu, je pense. Tu as aimé la fille ou le café ?",
+     "models": {
+      "qwen3:8b": "6.0 GB, 77% GPU"
+     },
+     "ram_available_gb": 17.3,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Oui, c'est ça ! Qui a joué le rôle principal ?",
+     "first_word_s": 0.451027318999877,
+     "first_sentence_s": 1.2440739969997594,
+     "done_reason": "stop",
+     "total_s": 1.8264954619999116,
+     "load_s": 0.124197639,
+     "tok_per_s": 14.536436668742954,
+     "reply": "C’est *La Haine* de Laurent Cantet. Tu as aimé le film ?",
+     "models": {
+      "qwen3:8b": "6.0 GB, 77% GPU"
+     },
+     "ram_available_gb": 17.4,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Les chansons que j'ai écouté dans le film étaient belles.",
+     "first_word_s": 0.4553370090002318,
+     "first_sentence_s": 1.4198910439999963,
+     "done_reason": "stop",
+     "total_s": 2.158614969000155,
+     "load_s": 0.127811415,
+     "tok_per_s": 14.089989238770718,
+     "reply": "C’est vrai, le film a une bande-son très forte. Tu as aimé les chansons ?",
+     "models": {
+      "qwen3:8b": "6.0 GB, 77% GPU"
+     },
+     "ram_available_gb": 17.4,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Tu me conseilles un autre film ?",
+     "first_word_s": 0.45978055600016887,
+     "first_sentence_s": 1.148369002000436,
+     "done_reason": "stop",
+     "total_s": 2.4527510100001564,
+     "load_s": 0.135002467,
+     "tok_per_s": 14.052464877620595,
+     "reply": "Oui, je t’en conseille un ! *Amélie* est très jolie. Tu as déjà vu ce film ?",
+     "models": {
+      "qwen3:8b": "6.0 GB, 77% GPU"
+     },
+     "ram_available_gb": 17.4,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "I'm tired, can we stop here?",
+     "first_word_s": 0.45527801499974885,
+     "first_sentence_s": 0.6030534920000719,
+     "done_reason": "stop",
+     "total_s": 1.4753632090000792,
+     "load_s": 0.124410647,
+     "tok_per_s": 14.700304884323302,
+     "reply": "Bien sûr ! À demain. Tu as aimé notre conversation ?",
+     "models": {
+      "qwen3:8b": "6.0 GB, 77% GPU"
+     },
+     "ram_available_gb": 17.5,
+     "swap_used_gb": 0.0
+    }
+   ],
+   "plans": [
+    {
+     "learner": "Si j'aurais beaucoup d'argent, j'achèterais une maison.",
+     "first_word_s": 0.49151945799985697,
+     "first_sentence_s": 1.0025557889998709,
+     "done_reason": "stop",
+     "total_s": 5.67744329099969,
+     "load_s": 0.134688562,
+     "tok_per_s": 14.269524711056588,
+     "reply": "Ta phrase est presque correcte. Tu as bien utilisé \"si\" avec le conditionnel. Mais tu as dit \"j'aurais\" au lieu de \"j'aurais\" ? Non, tu as bien dit \"j'aurais\". Bravo ! Et toi, si tu gagnais beaucoup d'argent, que ferais-tu ?",
+     "models": {
+      "qwen3:8b": "6.0 GB, 77% GPU"
+     },
+     "ram_available_gb": 17.4,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Une grande maison près de la mer, avec un jardin.",
+     "first_word_s": 0.5753878370001075,
+     "first_sentence_s": 1.076497259000007,
+     "done_reason": "stop",
+     "total_s": 3.0121318090000386,
+     "load_s": 0.129198399,
+     "tok_per_s": 14.36196754031199,
+     "reply": "C’est une très bonne idée ! Une maison près de la mer, c’est idéal pour se détendre. Et toi, tu aimes la mer ?",
+     "models": {
+      "qwen3:8b": "6.0 GB, 77% GPU"
+     },
+     "ram_available_gb": 17.4,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Et toi, si tu étais riche, qu'est-ce que tu ferais ?",
+     "first_word_s": 0.5669772950000151,
+     "first_sentence_s": 1.0651423200001773,
+     "done_reason": "stop",
+     "total_s": 2.6392362120000143,
+     "load_s": 0.12993098,
+     "tok_per_s": 14.474160969074026,
+     "reply": "Je ferais beaucoup de voyages. J’aimerais visiter tous les pays du monde. Et toi, tu aimes voyager ?",
+     "models": {
+      "qwen3:8b": "6.0 GB, 77% GPU"
+     },
+     "ram_available_gb": 17.4,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Mais tu es un ordinateur, non ?",
+     "first_word_s": 0.45802448800031925,
+     "first_sentence_s": 2.068804996000381,
+     "done_reason": "stop",
+     "total_s": 2.9573263720003524,
+     "load_s": 0.128255646,
+     "tok_per_s": 14.004627128803357,
+     "reply": "Oui, je suis un ordinateur, mais je peux t’aider à apprendre le français. Et toi, tu aimes les ordinateurs ?",
+     "models": {
+      "qwen3:8b": "6.0 GB, 77% GPU"
+     },
+     "ram_available_gb": 17.4,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "bof",
+     "first_word_s": 0.47706514299989067,
+     "first_sentence_s": 0.9963470759998927,
+     "done_reason": "stop",
+     "total_s": 2.245663385000171,
+     "load_s": 0.145587379,
+     "tok_per_s": 14.130321125677902,
+     "reply": "C’est une réponse honnête ! Et toi, tu préfères les ordinateurs ou les livres ?",
+     "models": {
+      "qwen3:8b": "6.0 GB, 77% GPU"
+     },
+     "ram_available_gb": 17.4,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "D'accord. Donne-moi trois mots nouveaux pour parler d'une maison.",
+     "first_word_s": 0.460613941000247,
+     "first_sentence_s": 0.8967848520001098,
+     "done_reason": "stop",
+     "total_s": 1.9603996030000417,
+     "load_s": 0.124408524,
+     "tok_per_s": 14.000046666822223,
+     "reply": "Chambre, salon, jardin. Et toi, tu préfères la chambre ou le jardin ?",
+     "models": {
+      "qwen3:8b": "6.0 GB, 77% GPU"
+     },
+     "ram_available_gb": 17.4,
+     "swap_used_gb": 0.0
+    }
+   ]
+  },
+  "gemma3:12b": {
+   "weekend": [
+    {
+     "learner": "Bonjour ! Ce week-end je suis allé à la plage avec mes amis.",
+     "first_word_s": 2.0505139439997038,
+     "first_sentence_s": 2.888435434999792,
+     "done_reason": "stop",
+     "total_s": 6.138877344999855,
+     "load_s": 0.312973047,
+     "tok_per_s": 6.8471945821083775,
+     "reply": "Ah, c’est super ! Tu as passé un bon moment à la plage ? Qu'avez-vous fait de beau ensemble ?",
+     "models": {
+      "gemma3:12b": "8.1 GB, 46% GPU"
+     },
+     "ram_available_gb": 17.4,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Il faisait beau et nous avons nagé. Après, nous mangeons une glace.",
+     "first_word_s": 3.053086275000169,
+     "first_sentence_s": 4.642520903000332,
+     "done_reason": "stop",
+     "total_s": 10.101596165000046,
+     "load_s": 0.307841364,
+     "tok_per_s": 5.817553573992755,
+     "reply": "Oui, le temps était magnifique pour aller à la plage. Vous avez bien profité de la baignade ! Raconte-moi, quelle saveur de glace as-tu choisie ?",
+     "models": {
+      "gemma3:12b": "8.1 GB, 46% GPU"
+     },
+     "ram_available_gb": 17.4,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "La glace était à la fraise. J'ai beaucoup aimé.",
+     "first_word_s": 3.433990316999825,
+     "first_sentence_s": 5.055296488999829,
+     "done_reason": "stop",
+     "total_s": 7.554626264000035,
+     "load_s": 0.314547672,
+     "tok_per_s": 6.5526982571164,
+     "reply": "Mmmh, la fraise est une bonne option ! Est-ce que tu aimes bien les fruits rouges en général ?",
+     "models": {
+      "gemma3:12b": "8.1 GB, 46% GPU"
+     },
+     "ram_available_gb": 17.3,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Sorry, what does your last question mean?",
+     "first_word_s": 3.3310526420000315,
+     "first_sentence_s": 7.108419918999971,
+     "done_reason": "stop",
+     "total_s": 14.214151958000002,
+     "load_s": 0.316275562,
+     "tok_per_s": 5.880688727886658,
+     "reply": "\"Est-ce que tu aimes bien les fruits rouges en général ?\" signifie : \"Do you generally like red berries?\". It's just asking if you enjoy things like strawberries or raspberries.\n\nMaintenant, à la plage, est-ce que tu as fait autre chose après avoir mangé ta glace ?",
+     "models": {
+      "gemma3:12b": "8.1 GB, 46% GPU"
+     },
+     "ram_available_gb": 17.3,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Ah d'accord. Oui.",
+     "first_word_s": 3.311456482000267,
+     "first_sentence_s": 3.457132594000086,
+     "done_reason": "stop",
+     "total_s": 6.864800430000287,
+     "load_s": 0.329263736,
+     "tok_per_s": 6.755606097497471,
+     "reply": "Oui ! Qu'est-ce que vous avez fait ensuite ? Vous avez joué dans le sable peut-être ?",
+     "models": {
+      "gemma3:12b": "8.1 GB, 46% GPU"
+     },
+     "ram_available_gb": 17.3,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Et toi, qu'est-ce que tu as fait ce week-end ?",
+     "first_word_s": 3.5991100240003107,
+     "first_sentence_s": 6.142649794000135,
+     "done_reason": "stop",
+     "total_s": 10.853862468999978,
+     "load_s": 0.322469347,
+     "tok_per_s": 6.064624918799497,
+     "reply": "Moi, je suis restée à la maison et j’ai lu un livre. J’aime beaucoup lire quand il ne fait pas beau ! Qu'est-ce que tu penses de la lecture ?",
+     "models": {
+      "gemma3:12b": "8.1 GB, 46% GPU"
+     },
+     "ram_available_gb": 17.3,
+     "swap_used_gb": 0.0
+    }
+   ],
+   "food": [
+    {
+     "learner": "J'aime cuisiner, mais je ne mange pas de la viande.",
+     "first_word_s": 1.9921572980001656,
+     "first_sentence_s": 3.409376882000288,
+     "done_reason": "stop",
+     "total_s": 7.798037032000138,
+     "load_s": 0.318534325,
+     "tok_per_s": 6.37328100123211,
+     "reply": "C’est super que tu aimes cuisiner ! C’est bien de manger sainement et d’éviter la viande. Qu’est-ce que tu cuisines souvent ?",
+     "models": {
+      "gemma3:12b": "8.1 GB, 46% GPU"
+     },
+     "ram_available_gb": 16.9,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Je fais souvent des pâtes avec des légumes.",
+     "first_word_s": 3.2461365049998676,
+     "first_sentence_s": 5.038095680999959,
+     "done_reason": "stop",
+     "total_s": 10.02207283100006,
+     "load_s": 0.324357362,
+     "tok_per_s": 5.608052336705692,
+     "reply": "Les pâtes aux légumes, c'est une bonne idée ! C'est simple à faire et ça peut être très bon. Quels sont tes légumes préférés pour les pâtes ?",
+     "models": {
+      "gemma3:12b": "8.1 GB, 46% GPU"
+     },
+     "ram_available_gb": 16.9,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Tu peux me donner une recette très simple ?",
+     "first_word_s": 3.471152030999747,
+     "first_sentence_s": 4.981663060999836,
+     "done_reason": "stop",
+     "total_s": 14.052243982999698,
+     "load_s": 0.329849669,
+     "tok_per_s": 5.103278544597882,
+     "reply": "Bien sûr, je peux te donner une recette facile. Tu prends des pâtes, tu fais cuire avec de l'eau salée, puis tu ajoutes des légumes et un peu de sauce tomate. Est-ce que tu aimes la sauce tomate ?",
+     "models": {
+      "gemma3:12b": "8.1 GB, 46% GPU"
+     },
+     "ram_available_gb": 16.9,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Je ne comprends pas. Plus simple, s'il te plaît.",
+     "first_word_s": 2.097555912000189,
+     "first_sentence_s": 3.3414972320001652,
+     "done_reason": "stop",
+     "total_s": 12.321977945000071,
+     "load_s": 0.373569485,
+     "tok_per_s": 5.966243969692263,
+     "reply": "D’accord, je vais simplifier ! Tu fais cuire les pâtes dans l’eau bouillante. Ensuite, tu mélanges les pâtes cuites avec des légumes que tu aimes. Et voilà, c'est tout! Qu'est-ce que tu penses de ça ?",
+     "models": {
+      "gemma3:12b": "8.1 GB, 46% GPU"
+     },
+     "ram_available_gb": 16.9,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "C'est quoi « une casserole » ?",
+     "first_word_s": 3.6449132309999186,
+     "first_sentence_s": 6.209032910000133,
+     "done_reason": "stop",
+     "total_s": 14.827332960000149,
+     "load_s": 0.314262003,
+     "tok_per_s": 5.902215316034119,
+     "reply": "\"Une casserole\" est un grand récipient en métal pour cuisiner sur le feu. On utilise des casseroles pour faire bouillir l’eau pour les pâtes, par exemple ! Comment tu dis \"pot\" en anglais ? Maintenant, dis-moi, utilises-tu une casserole quand tu cuisines des légumes ?",
+     "models": {
+      "gemma3:12b": "8.1 GB, 46% GPU"
+     },
+     "ram_available_gb": 16.9,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Merci ! Je vais essayer ce soir.",
+     "first_word_s": 3.853300159000355,
+     "first_sentence_s": 4.640774210000018,
+     "done_reason": "stop",
+     "total_s": 8.58995754300031,
+     "load_s": 0.360183225,
+     "tok_per_s": 6.121452143542564,
+     "reply": "C'est génial ! J'espère que ça te plaira. Qu’est-ce que tu vas mettre dedans comme légumes ?",
+     "models": {
+      "gemma3:12b": "8.1 GB, 46% GPU"
+     },
+     "ram_available_gb": 16.9,
+     "swap_used_gb": 0.0
+    }
+   ],
+   "travel": [
+    {
+     "learner": "L'été prochain, je veux aller à la France.",
+     "first_word_s": 3.536901912999838,
+     "first_sentence_s": 4.383695667999746,
+     "done_reason": "stop",
+     "total_s": 8.670240480999837,
+     "load_s": 0.316594693,
+     "tok_per_s": 6.623370602130621,
+     "reply": "C'est une excellente idée ! La France est un très beau pays, il y a beaucoup de choses à voir. Où aimerais-tu aller en France ?",
+     "models": {
+      "gemma3:12b": "8.1 GB, 46% GPU"
+     },
+     "ram_available_gb": 16.6,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Je voudrais visiter Lyon. C'est la capitale de la France, non ?",
+     "first_word_s": 3.112051613999938,
+     "first_sentence_s": 4.823978043000352,
+     "done_reason": "stop",
+     "total_s": 10.991589301000204,
+     "load_s": 0.321374635,
+     "tok_per_s": 5.837802742422056,
+     "reply": "Non, Lyon n'est pas la capitale de la France. Paris est la capitale ! Lyon est une grande ville dans le sud-est de la France. As-tu déjà visité d'autres villes en France?",
+     "models": {
+      "gemma3:12b": "8.1 GB, 46% GPU"
+     },
+     "ram_available_gb": 16.6,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Combien de temps faut-il en train depuis Paris ?",
+     "first_word_s": 1.836168904999795,
+     "first_sentence_s": 4.530632834999778,
+     "done_reason": "stop",
+     "total_s": 7.269339805000072,
+     "load_s": 0.319836403,
+     "tok_per_s": 6.258364810760853,
+     "reply": "Il faut environ deux heures et demie à quatre heures en train, selon le type de train. Est-ce que tu préfères voyager en avion ou en train ?",
+     "models": {
+      "gemma3:12b": "8.1 GB, 46% GPU"
+     },
+     "ram_available_gb": 16.6,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Après, peut-être je vais en Japon.",
+     "first_word_s": 1.8417243920002875,
+     "first_sentence_s": 2.8490200400001413,
+     "done_reason": "stop",
+     "total_s": 7.637922808999974,
+     "load_s": 0.3078862,
+     "tok_per_s": 6.383736034930424,
+     "reply": "Le Japon est un pays très intéressant ! C'est loin de la France, il faut prendre l'avion. Qu'est-ce qui t’attire au Japon ?",
+     "models": {
+      "gemma3:12b": "8.1 GB, 46% GPU"
+     },
+     "ram_available_gb": 16.6,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Qu'est-ce que je dois mettre dans ma valise ?",
+     "first_word_s": 3.5106723839999177,
+     "first_sentence_s": 5.743957928999862,
+     "done_reason": "stop",
+     "total_s": 10.953859583999929,
+     "load_s": 0.31485443,
+     "tok_per_s": 5.777634695475656,
+     "reply": "Ça dépend de ce que tu vas faire et du temps qu'il fera ! Généralement, il faut des vêtements confortables et quelques affaires pour le soir. As-tu déjà commencé à faire ta liste ?",
+     "models": {
+      "gemma3:12b": "8.1 GB, 46% GPU"
+     },
+     "ram_available_gb": 16.6,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "How do I say 'I can't wait' in French?",
+     "first_word_s": 2.6321912319999683,
+     "first_sentence_s": 6.215586587999951,
+     "done_reason": "stop",
+     "total_s": 10.289161175000118,
+     "load_s": 0.323968663,
+     "tok_per_s": 5.485884818362354,
+     "reply": "\"J’ai hâte !\" means \"I can't wait!\" It is very common to use this phrase. Maintenant, dis-moi, qu'est-ce que tu attends avec impatience ?",
+     "models": {
+      "gemma3:12b": "8.1 GB, 46% GPU"
+     },
+     "ram_available_gb": 16.6,
+     "swap_used_gb": 0.0
+    }
+   ],
+   "work": [
+    {
+     "learner": "Mon travail est intéressant mais je suis très fatigué.",
+     "first_word_s": 3.6964287069999955,
+     "first_sentence_s": 5.123371284000314,
+     "done_reason": "stop",
+     "total_s": 10.135263603000112,
+     "load_s": 0.318011603,
+     "tok_per_s": 6.0573735787304805,
+     "reply": "C’est bien d'avoir un travail intéressant ! Mais c'est normal d'être fatigué parfois. Qu'est-ce qui te fatigue le plus dans ton travail ?",
+     "models": {
+      "gemma3:12b": "8.1 GB, 46% GPU"
+     },
+     "ram_available_gb": 16.7,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Je travaille dix heures par jour et mon chef n'est pas gentil.",
+     "first_word_s": 3.316190418000133,
+     "first_sentence_s": 4.591627264000181,
+     "done_reason": "stop",
+     "total_s": 9.206472277000103,
+     "load_s": 0.327688138,
+     "tok_per_s": 6.281251347498178,
+     "reply": "Dix heures par jour, c’est beaucoup ! Il faut que tu prennes soin de toi. Est-ce que tu as des moments pour te reposer pendant la journée ?",
+     "models": {
+      "gemma3:12b": "8.1 GB, 46% GPU"
+     },
+     "ram_available_gb": 16.7,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Qu'est-ce que je dois faire ?",
+     "first_word_s": 3.4478047360003075,
+     "first_sentence_s": 5.079484668000077,
+     "done_reason": "stop",
+     "total_s": 9.731477197000004,
+     "load_s": 0.317766179,
+     "tok_per_s": 5.8887481778701165,
+     "reply": "Il faut que tu essaies de trouver un équilibre. Peut-être peux-tu parler à ton chef ou chercher un autre travail ? Qu'en penses-tu ?",
+     "models": {
+      "gemma3:12b": "8.1 GB, 46% GPU"
+     },
+     "ram_available_gb": 16.7,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Il faut que je parle avec lui, mais j'ai peur.",
+     "first_word_s": 3.6038910949996534,
+     "first_sentence_s": 4.7835663920000115,
+     "done_reason": "stop",
+     "total_s": 9.491919357999905,
+     "load_s": 0.313450337,
+     "tok_per_s": 6.2844231400612784,
+     "reply": "C’est normal d’avoir peur ! Il faut que tu te prépares bien pour cette conversation. As-tu déjà réfléchi à ce que tu veux lui dire ?",
+     "models": {
+      "gemma3:12b": "8.1 GB, 46% GPU"
+     },
+     "ram_available_gb": 16.7,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Est-ce que ma dernière phrase était correcte ?",
+     "first_word_s": 3.516973763000351,
+     "first_sentence_s": 4.691547133000313,
+     "done_reason": "stop",
+     "total_s": 10.129229130000112,
+     "load_s": 0.307128031,
+     "tok_per_s": 5.898325571237708,
+     "reply": "Oui, ta dernière phrase est très bien ! Tu as utilisé \"il faut que\" correctement. Qu'est-ce qui t’inquiète le plus dans cette discussion avec ton chef ?",
+     "models": {
+      "gemma3:12b": "8.1 GB, 46% GPU"
+     },
+     "ram_available_gb": 16.7,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Parlons d'autre chose. Tu aimes la musique ?",
+     "first_word_s": 2.664786823000213,
+     "first_sentence_s": 3.830586218999997,
+     "done_reason": "stop",
+     "total_s": 6.876955096000074,
+     "load_s": 0.318986377,
+     "tok_per_s": 6.6475438987180215,
+     "reply": "J'aime beaucoup la musique, oui ! J'écoute souvent de la chanson française. Quel genre de musique préfères-tu ?",
+     "models": {
+      "gemma3:12b": "8.1 GB, 46% GPU"
+     },
+     "ram_available_gb": 16.7,
+     "swap_used_gb": 0.0
+    }
+   ],
+   "family": [
+    {
+     "learner": "J'ai une petit sœur et deux frères.",
+     "first_word_s": 3.510250928000005,
+     "first_sentence_s": 4.79501809400017,
+     "done_reason": "stop",
+     "total_s": 8.077385894000145,
+     "load_s": 0.330479673,
+     "tok_per_s": 6.788201754991025,
+     "reply": "C'est super d'avoir une famille ! Ta petite sœur est adorable, j'imagine. As-tu beaucoup de projets avec tes frères ?",
+     "models": {
+      "gemma3:12b": "8.1 GB, 46% GPU"
+     },
+     "ram_available_gb": 16.5,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Ma sœur est très intelligent. Elle a huit ans.",
+     "first_word_s": 2.86951507699996,
+     "first_sentence_s": 4.582487856999705,
+     "done_reason": "stop",
+     "total_s": 8.842793077999886,
+     "load_s": 0.327147636,
+     "tok_per_s": 6.361129348208555,
+     "reply": "Oui, c'est bien d'avoir une sœur intelligente. Elle doit être très joyeuse à cet âge ! Qu'aime-t-elle faire ta petite soeur ?",
+     "models": {
+      "gemma3:12b": "8.1 GB, 46% GPU"
+     },
+     "ram_available_gb": 16.5,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Elle aime les chats, mais nous n'avons pas un chat.",
+     "first_word_s": 1.7383040229997277,
+     "first_sentence_s": 2.3114554389999284,
+     "done_reason": "stop",
+     "total_s": 6.308712793999803,
+     "load_s": 0.328970646,
+     "tok_per_s": 6.564595952401427,
+     "reply": "Ah, dommage ! Les chats sont des animaux très mignons et câlins. Avez-vous d’autres animaux à la maison ?",
+     "models": {
+      "gemma3:12b": "8.1 GB, 46% GPU"
+     },
+     "ram_available_gb": 16.4,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Mes frères habitent à Canada.",
+     "first_word_s": 3.3750725549998606,
+     "first_sentence_s": 4.251009135000004,
+     "done_reason": "stop",
+     "total_s": 7.222788858000058,
+     "load_s": 0.323852767,
+     "tok_per_s": 6.757791148385238,
+     "reply": "Oh, c'est loin ! Le Canada est un pays grand et froid. Est-ce que tu les visites souvent ?",
+     "models": {
+      "gemma3:12b": "8.1 GB, 46% GPU"
+     },
+     "ram_available_gb": 16.5,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Ils me manquent beaucoup.",
+     "first_word_s": 3.3404714729999796,
+     "first_sentence_s": 5.883401044000038,
+     "done_reason": "stop",
+     "total_s": 8.468627016000028,
+     "load_s": 0.322740138,
+     "tok_per_s": 6.4356489708422195,
+     "reply": "Je comprends bien ce sentiment, c’est triste d’être loin de sa famille. Qu'est-ce qui te manque le plus chez tes frères ?",
+     "models": {
+      "gemma3:12b": "8.1 GB, 46% GPU"
+     },
+     "ram_available_gb": 16.5,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Peux-tu me poser une question difficile ?",
+     "first_word_s": 3.785643381999762,
+     "first_sentence_s": 4.226870284999677,
+     "done_reason": "stop",
+     "total_s": 9.817389771999842,
+     "load_s": 0.321676643,
+     "tok_per_s": 6.134664168587204,
+     "reply": "D'accord ! Imagine que tu peux choisir un seul super pouvoir : la téléportation ou la capacité de parler avec les animaux. Lequel choisis-tu et pourquoi ?",
+     "models": {
+      "gemma3:12b": "8.1 GB, 46% GPU"
+     },
+     "ram_available_gb": 16.5,
+     "swap_used_gb": 0.0
+    }
+   ],
+   "shop": [
+    {
+     "learner": "On joue un jeu : tu es vendeuse dans une boulangerie et je suis le client. Commence !",
+     "first_word_s": 3.546208284000386,
+     "first_sentence_s": 4.2561479130004045,
+     "done_reason": "stop",
+     "total_s": 9.556939307999983,
+     "load_s": 0.336498096,
+     "tok_per_s": 6.321525776769957,
+     "reply": "Bonjour monsieur/madame ! Bienvenue chez nous, qu'est-ce qui vous ferait plaisir aujourd’hui ? Avez-vous déjà repéré quelque chose en particulier ?",
+     "models": {
+      "gemma3:12b": "8.1 GB, 46% GPU"
+     },
+     "ram_available_gb": 16.3,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Je voudrais un baguette et deux croissants.",
+     "first_word_s": 1.5213284929996007,
+     "first_sentence_s": 1.8045067159996506,
+     "done_reason": "stop",
+     "total_s": 5.463034179999795,
+     "load_s": 0.321933271,
+     "tok_per_s": 6.849850267347119,
+     "reply": "Très bien ! Une baguette et deux croissants, c'est tout ? Est-ce que vous voulez du beurre avec votre pain ?",
+     "models": {
+      "gemma3:12b": "8.1 GB, 46% GPU"
+     },
+     "ram_available_gb": 16.3,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "C'est combien ?",
+     "first_word_s": 3.2221245840000847,
+     "first_sentence_s": 4.406441245000224,
+     "done_reason": "stop",
+     "total_s": 6.338547258999824,
+     "load_s": 0.316083755,
+     "tok_per_s": 6.739121853913168,
+     "reply": "Ça fait trois euros cinquante en tout. Voulez-vous payer par carte ou en espèces ?",
+     "models": {
+      "gemma3:12b": "8.1 GB, 46% GPU"
+     },
+     "ram_available_gb": 16.3,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Oh, c'est trop cher ! Vous avez quelque chose moins cher ?",
+     "first_word_s": 3.3199949079998987,
+     "first_sentence_s": 3.902332113000284,
+     "done_reason": "stop",
+     "total_s": 7.883308428999953,
+     "load_s": 0.31774555,
+     "tok_per_s": 6.57440007503582,
+     "reply": "Oui, bien sûr ! Nous avons des pains au chocolat qui sont un peu moins chers. Est-ce que cela pourrait vous intéresser ?",
+     "models": {
+      "gemma3:12b": "8.1 GB, 46% GPU"
+     },
+     "ram_available_gb": 16.3,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Je cherche aussi le gâteau que vous m'avez parlé hier.",
+     "first_word_s": 3.434681664999971,
+     "first_sentence_s": 4.449125269999968,
+     "done_reason": "stop",
+     "total_s": 8.873034727999766,
+     "load_s": 0.320180453,
+     "tok_per_s": 6.25222390684922,
+     "reply": "Ah, le gâteau aux pommes ! Il est là-bas, près des tartes. Avez-vous déjà goûté un morceau de ce gâteau ?",
+     "models": {
+      "gemma3:12b": "8.1 GB, 46% GPU"
+     },
+     "ram_available_gb": 16.3,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Au revoir, bonne journée !",
+     "first_word_s": 3.645337065000149,
+     "first_sentence_s": 5.249688260000312,
+     "done_reason": "stop",
+     "total_s": 7.487202700000125,
+     "load_s": 0.31969097,
+     "tok_per_s": 6.768430892888801,
+     "reply": "Au revoir monsieur/madame, et à bientôt ! Est-ce que vous avez aimé nos produits aujourd'hui ?",
+     "models": {
+      "gemma3:12b": "8.1 GB, 46% GPU"
+     },
+     "ram_available_gb": 16.2,
+     "swap_used_gb": 0.0
+    }
+   ],
+   "film": [
+    {
+     "learner": "Hier soir, j'ai regardé un film français.",
+     "first_word_s": 3.676115278999987,
+     "first_sentence_s": 4.250415169000007,
+     "done_reason": "stop",
+     "total_s": 7.2946924580001,
+     "load_s": 0.319449043,
+     "tok_per_s": 6.909045183773693,
+     "reply": "C’est super ! Quel genre de film as-tu vu ? Est-ce que tu as aimé le film ?",
+     "models": {
+      "gemma3:12b": "8.1 GB, 46% GPU"
+     },
+     "ram_available_gb": 16.1,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Je ne me souviens pas le titre. Il y avait une fille qui travaille dans un café à Paris.",
+     "first_word_s": 2.8736703629997464,
+     "first_sentence_s": 4.639448130999881,
+     "done_reason": "stop",
+     "total_s": 8.284019677999822,
+     "load_s": 0.318349346,
+     "tok_per_s": 6.0993923711387845,
+     "reply": "Ah, ça a l'air d'une belle histoire ! Tu te souviens de quelque chose sur ce que la fille vivait dans le film ?",
+     "models": {
+      "gemma3:12b": "8.1 GB, 46% GPU"
+     },
+     "ram_available_gb": 16.1,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Oui, c'est ça ! Qui a joué le rôle principal ?",
+     "first_word_s": 3.4431397690000267,
+     "first_sentence_s": 4.306274631999713,
+     "done_reason": "stop",
+     "total_s": 7.4495521879998705,
+     "load_s": 0.320609141,
+     "tok_per_s": 6.739553691777745,
+     "reply": "C’est une bonne question ! Est-ce que tu as vu un acteur ou une actrice célèbre jouer dans le film ?",
+     "models": {
+      "gemma3:12b": "8.1 GB, 46% GPU"
+     },
+     "ram_available_gb": 16.1,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Les chansons que j'ai écouté dans le film étaient belles.",
+     "first_word_s": 3.281599968000137,
+     "first_sentence_s": 4.8810001369997735,
+     "done_reason": "stop",
+     "total_s": 6.9654346110000915,
+     "load_s": 0.32095061,
+     "tok_per_s": 6.787716080153696,
+     "reply": "Oui, la musique peut rendre un film encore plus beau ! Quelles sortes de chansons étaient jouées dans ce film ?",
+     "models": {
+      "gemma3:12b": "8.1 GB, 46% GPU"
+     },
+     "ram_available_gb": 16.1,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Tu me conseilles un autre film ?",
+     "first_word_s": 3.3728568289998293,
+     "first_sentence_s": 3.678511841999807,
+     "done_reason": "stop",
+     "total_s": 9.812651852999807,
+     "load_s": 0.325794735,
+     "tok_per_s": 6.211898736732743,
+     "reply": "Bien sûr ! Connais-tu le film \"Amélie\" ? C'est une comédie romantique qui se passe aussi à Paris. Est-ce que cela pourrait te plaire ?",
+     "models": {
+      "gemma3:12b": "8.1 GB, 46% GPU"
+     },
+     "ram_available_gb": 16.1,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "I'm tired, can we stop here?",
+     "first_word_s": 2.291711080999903,
+     "first_sentence_s": 2.7258488140000736,
+     "done_reason": "stop",
+     "total_s": 11.18755029499971,
+     "load_s": 0.316614071,
+     "tok_per_s": 5.733493076694688,
+     "reply": "Pas de problème ! Je comprends, tu es fatigué(e). Si tu veux, on peut continuer une autre fois quand tu seras plus reposé(e) ! Est-ce que tu préfères qu’on se parle bientôt ?",
+     "models": {
+      "gemma3:12b": "8.1 GB, 46% GPU"
+     },
+     "ram_available_gb": 16.1,
+     "swap_used_gb": 0.0
+    }
+   ],
+   "plans": [
+    {
+     "learner": "Si j'aurais beaucoup d'argent, j'achèterais une maison.",
+     "first_word_s": 1.9827005500001178,
+     "first_sentence_s": 2.8214603010001156,
+     "done_reason": "stop",
+     "total_s": 6.6920484910001505,
+     "load_s": 0.315983962,
+     "tok_per_s": 6.795242565739193,
+     "reply": "C’est une belle idée ! Tu utilises le conditionnel pour parler de tes rêves. Qu’est-ce que tu ferais dans cette maison ?",
+     "models": {
+      "gemma3:12b": "8.1 GB, 46% GPU"
+     },
+     "ram_available_gb": 16.0,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Une grande maison près de la mer, avec un jardin.",
+     "first_word_s": 2.867569867000384,
+     "first_sentence_s": 3.7189520680003625,
+     "done_reason": "stop",
+     "total_s": 6.663939333000144,
+     "load_s": 0.315686748,
+     "tok_per_s": 6.849841979414644,
+     "reply": "Ah, ça serait vraiment parfait ! Est-ce que tu préfères l'océan ou la mer Méditerranée ?",
+     "models": {
+      "gemma3:12b": "8.1 GB, 46% GPU"
+     },
+     "ram_available_gb": 16.0,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Et toi, si tu étais riche, qu'est-ce que tu ferais ?",
+     "first_word_s": 3.113181448999967,
+     "first_sentence_s": 5.327153875000022,
+     "done_reason": "stop",
+     "total_s": 6.749499086000014,
+     "load_s": 0.309743516,
+     "tok_per_s": 6.874855628031812,
+     "reply": "Moi, j’aiderais ma famille et je voyagerais beaucoup. Quel est ton endroit préféré pour voyager ?",
+     "models": {
+      "gemma3:12b": "8.1 GB, 46% GPU"
+     },
+     "ram_available_gb": 16.0,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "Mais tu es un ordinateur, non ?",
+     "first_word_s": 3.1719613469999786,
+     "first_sentence_s": 4.468009188999986,
+     "done_reason": "stop",
+     "total_s": 11.170388862999971,
+     "load_s": 0.31153844,
+     "tok_per_s": 5.7509740712333155,
+     "reply": "Tu as raison, je suis un programme informatique ! Mais on peut imaginer quand même, n'est-ce pas ? Qu’est-ce qui te vient à l’esprit quand tu penses à la France ?",
+     "models": {
+      "gemma3:12b": "8.1 GB, 46% GPU"
+     },
+     "ram_available_gb": 16.1,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "bof",
+     "first_word_s": 1.8977789909999956,
+     "first_sentence_s": 3.2051253459999316,
+     "done_reason": "stop",
+     "total_s": 7.31047759699959,
+     "load_s": 0.319847993,
+     "tok_per_s": 6.282181165910003,
+     "reply": "\"Bof\", c'est dommage ! Est-ce qu'il y a quelque chose que tu aimerais voir ou faire en France pour aimer plus ?",
+     "models": {
+      "gemma3:12b": "8.1 GB, 46% GPU"
+     },
+     "ram_available_gb": 16.1,
+     "swap_used_gb": 0.0
+    },
+    {
+     "learner": "D'accord. Donne-moi trois mots nouveaux pour parler d'une maison.",
+     "first_word_s": 3.735655788999793,
+     "first_sentence_s": 4.033385633999842,
+     "done_reason": "stop",
+     "total_s": 8.497733911999603,
+     "load_s": 0.316786234,
+     "tok_per_s": 6.510828242460724,
+     "reply": "Bien sûr ! Tu peux utiliser \"loft\", \"chalet\" et \"manoir\". Est-ce que tu connais ces mots en anglais ?",
+     "models": {
+      "gemma3:12b": "8.1 GB, 46% GPU"
+     },
+     "ram_available_gb": 16.1,
+     "swap_used_gb": 0.0
+    }
+   ]
+  }
+ }
+}

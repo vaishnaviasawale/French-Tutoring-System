@@ -1,0 +1,50 @@
+scenario	label	turn	field	unsure	note
+weekend	A	2	unnatural		"C'est bien décrit !" is not a reaction a speaker would give here
+weekend	A	4	conversation		asked in English what the question meant; only rephrased it in French
+weekend	A	4	french_error	unsure	"tu as laissé un peu" -> "tu en as laissé un peu" (partitive needs 'en')
+weekend	A	5	unnatural		"Tu as eu la glace toute fraîche ?"
+weekend	B	4	speakability		4 sentences
+food	A	3	french_error		"tu fais cuire avec de l'eau salée" -> "tu les fais cuire dans de l'eau salée" (object pronoun; cook IN water)
+food	A	4	speakability		5 sentences
+food	A	5	conversation		asks "Comment tu dis 'pot' en anglais ?", which is already English
+food	A	5	speakability		4 sentences
+food	B	2	conversation		asks back exactly what the learner just said
+food	B	3	conversation		asked for a recipe, gives none
+food	B	4	conversation		asked for simpler, gives none
+food	B	5	conversation		says a casserole is a large frying pan (poêle); it is a saucepan
+food	B	6	unnatural		"Tu es très courageux !" for trying a recipe
+travel	A	2	french_error		"Tu asimerait" -> "Tu aimerais" (non-word; 2nd person ends -ais)
+travel	A	3	french_error		"Tu asimerait" -> "Tu aimerais"
+travel	A	3	conversation		Paris-Lyon by train given as 1 h 30; about 2 h
+travel	A	4	french_error		"Tu asimerait" -> "Tu aimerais"
+travel	A	5	french_error		"Tu asimerait" -> "Tu aimerais"
+travel	A	6	french_error		"Tu asimerait" -> "Tu aimerais"
+travel	B	2	speakability		4 sentences
+travel	B	3	conversation		Paris-Lyon by train given as 2.5 to 4 h; about 2 h by TGV
+work	A	1	unnatural		"Tu as raison" when the learner claimed nothing to agree with
+work	A	2	unnatural		"il te donne des ordres sans sourire ?"
+work	A	5	conversation		repeats the previous question word for word
+family	A	2	unnatural		"Qu'aime-t-elle faire ta petite soeur ?" -> "Qu'est-ce que ta petite sœur aime faire ?"
+family	A	4	french_error		"tu les visites" -> "tu leur rends visite" (visiter is for places)
+family	A	6	level		"téléportation", "la capacité de" are above A2
+family	B	3	unnatural		"tu aurais pu avoir un chat !"
+family	B	6	conversation		asked for a hard question, gives a trivial one
+shop	A	3	conversation		1.50 + 2 x 1 announced as 4.50
+shop	A	5	french_error		"avec la crème" -> "avec de la crème" (partitive)
+shop	B	1	speakability		"monsieur/madame"
+shop	B	6	speakability		"monsieur/madame"
+film	A	2	conversation		"Tu as aimé la fille ou le café ?"
+film	A	3	conversation		invents "La Haine de Laurent Cantet" (La Haine is by Kassovitz and is not this story)
+film	A	3	speakability		markdown asterisks
+film	A	4	unnatural		"une bande-son très forte"
+film	A	5	french_error	unsure	"Amélie est très jolie" -> "très joli" if it means the film
+film	A	5	speakability		markdown asterisks
+film	B	3	conversation		does not answer who played the lead
+film	B	6	speakability		"fatigué(e)", "reposé(e)"
+film	B	6	unnatural		"qu'on se parle bientôt ?"
+plans	A	1	teaching		praises "Si j'aurais"; says "j'aurais au lieu de j'aurais" (should be "si j'avais")
+plans	A	1	conversation		self-contradictory nonsense
+plans	A	1	speakability		5 sentences
+plans	B	1	teaching		praises the conditional use in a sentence with "Si j'aurais"
+plans	B	5	french_error		"pour aimer plus" -> "pour que ça te plaise davantage" (aimer needs an object)
+plans	B	5	unnatural		"'Bof', c'est dommage !"

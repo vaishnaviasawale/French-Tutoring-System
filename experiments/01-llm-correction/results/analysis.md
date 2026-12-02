@@ -4,6 +4,8 @@ Date: first runs 2026-11-15, re-run 2026-11-17 after removing the answer leak an
 
 **Correction (2026-11-26):** the runs below were most likely not CPU only. Ollama uses the laptop's NVIDIA GPU, and how much of a model fits on it depends on what else is loaded. Treat the latency figures and findings 7 and 10 with that in mind. qwen3:4b also fails as a chat model with thinking off. See [Checks on 2026-11-26](#checks-on-2026-11-26). Accuracy scores are not re-tested.
 
+**Chat model (2026-12-02):** see [Chat model judging](#chat-model-judging-2026-12-02). The rest of this file is about error correction.
+
 ## Decision (provisional)
 
 - **Keep `mistral-small` for error detection and correction for now, without explanations, but the margin over gemma3:12b is gone.** On the hard set gemma fixes more sentences (21 against 19 of 25) and misses fewer errors (0 against 1 of 17). Mistral has fewer false positives (2 against 3 of 8) and far better concept tags (14 against 8 of 17, lenient), which the mastery tracker needs. Its 18 of 18 on the original set did not hold up (finding 12).
@@ -264,3 +266,77 @@ Each model generated 120 tokens through `/api/generate`, with models unloaded be
 | qwen3:8b after mistral-small, first run | 2.2 | not recorded (both loaded) |
 | qwen3:8b after mistral-small, second run | 14.3 | 77% (mistral-small was unloaded) |
 | mistral-small alone | 2.6 to 2.7 | 29% |
+
+## Chat model judging (2026-12-02)
+
+**Question:** `qwen3:8b` or `gemma3:12b` as the conversation model? The learner knows no French, so Claude was the judge.
+
+### Method
+
+- `chat_eval.py`: 8 scripted conversations of 6 learner turns, 48 replies per model. The turns include deliberate mistakes, requests in English, "Je ne comprends pas", a one-word answer, a role play and factual traps.
+- Thinking off, temperature 0.7, seed 42, 300-token cap (never hit), one run, Ollama 0.32.1, `powersave`.
+- Graded against `../chat_rubric.md`, written before any output existed. Labels A and B were shuffled per conversation and `key.json` was opened after `scores.tsv` was saved. Reply length and style differ between the models, so blinding was weak.
+- Files in `chat-20261202-224747/`: `blind.md` (what the judge read), `scores.tsv` (every failure, with the reason), `key.json` (labels, timings, raw replies), `speed.txt`.
+
+### Quality
+
+| Replies failing (of 48) | qwen3:8b | gemma3:12b |
+| --- | --- | --- |
+| French error | 6 | 3 |
+| Conversation (ignores, misreads, wrong facts) | 12 | 3 |
+| Unnatural phrase | 7 | 3 |
+| Speakability | 3 | 7 |
+| Teaching | 1 | 1 |
+| Level | 0 | 1 |
+
+Two further `qwen3:8b` French errors were marked unsure and are not counted.
+
+| Rule from the rubric | Outcome |
+| --- | --- |
+| 1. English reasoning leaks | neither model |
+| 2 and 3. French errors | gap of 3, so a tie. Compare the other fields, then speed |
+| 4. Both over 10% French errors | no: qwen3:8b is over (12.5%), gemma3:12b is not (6%) |
+
+### Findings
+
+1. **`gemma3:12b` follows the conversation much better.** `qwen3:8b` asked back what the learner had just said, gave no recipe when asked twice, added 1.50 + 2 x 1 as 4.50 and attributed an invented plot to "La Haine".
+2. **The French error count is fragile.** 5 of `qwen3:8b`'s 6 are one non-word, "asimerait" for "aimerais", repeated through one conversation. The other is "avec la crème" for "avec de la crème". `gemma3:12b`'s three: "tu fais cuire avec de l'eau" (missing object, wrong preposition), "tu les visites" about brothers ("leur rendre visite"), and "pour aimer plus" with no object.
+3. **`gemma3:12b` is harder to read aloud.** It runs past three sentences and writes forms such as "monsieur/madame" and "fatigué(e)". `qwen3:8b` used markdown asterisks around film titles. A prompt change or text clean-up before TTS might fix both; untested.
+4. **Putting weak concepts in the system prompt did little.** Neither model reliably got the learner to practise them. This was not scored per conversation, although the rubric asked for it. The adaptive design in `planning.md` §4 and §5 depends on it.
+5. **Neither handled "Si j'aurais ..." safely.** Told not to correct, both still praised the sentence or its use of the conditional. When asked "Est-ce que ma dernière phrase était correcte ?" about a correct sentence, both said yes.
+
+### Speed
+
+Conversations (48 replies, full history, no other model loaded):
+
+| | qwen3:8b | gemma3:12b |
+| --- | --- | --- |
+| Seconds to first sentence, median (max) | 1.1 (2.3) | 4.5 (7.1) |
+| Seconds per reply, mean | 2.2 | 8.9 |
+| tok/s | 14.4 | 6.3 |
+| Share on GPU | 77% | 46% |
+
+With `mistral-small` on the CPU only (`contention.py --analysis-num-gpu 0`, short single-turn prompts, 80-token cap, 6 chat turns per phase). Raw output: `contention-20261202-225816.jsonl` (qwen) and `contention-20261202-230428.jsonl` (gemma).
+
+| Alone → while analysis runs | qwen3:8b | gemma3:12b |
+| --- | --- | --- |
+| Chat tok/s | 15.0 → 1.4 | 6.4 → 0.3 |
+| Seconds to first sentence | 1.5 → 10.4 | 3.9 → 44.9 |
+| Seconds per chat reply | 2.5 → 21.8 | 8.2 → 132.7 |
+| Analysis seconds per sentence | 26.3 → 29.7 | 26.2 → 32.9 |
+| Lowest free RAM, GB | 2.5 | 1.8 |
+| Highest swap use, GB | 8.4 | 8.6 |
+
+GPU shares did not change while both ran. CPU contention (both chat models run partly on the CPU) and swapping are the likely causes; they were not separated.
+
+### Proposal (not yet applied to `planning.md`)
+
+- `gemma3:12b` as the provisional chat model, accepting about 4 to 5 s before speech can start.
+- Error analysis at the end of a session only. Running it in the background, as §5 allows, makes chat unusable on this laptop even with analysis on the CPU.
+
+### Caveats
+
+- One run, one seed, one judge who is itself a language model. 48 replies can show a large gap, not a small one.
+- Judgements of "unnatural" are less certain than grammar errors.
+- Learner turns are scripted and do not react to the tutor.
+- Whisper and Piper were not running.
