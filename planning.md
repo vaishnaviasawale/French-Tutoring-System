@@ -10,7 +10,7 @@ A fully local, adaptive French-learning system: conversation practice, pronuncia
 flowchart TB
     UI[Frontend UI<br/>web app + avatar] --> API[Backend API<br/>FastAPI]
     API --> DB[(SQLite/Postgres<br/>tracker + logs)]
-    API --> LLM["Local LLMs via Ollama<br/>qwen3:4b (chat)<br/>mistral-small (corrections)"]
+    API --> LLM["Local LLMs via Ollama<br/>chat model: not chosen yet<br/>mistral-small (corrections)"]
     API --> ASR[Local ASR<br/>whisper.cpp]
     API --> TTS[Local TTS<br/>Piper / Coqui]
     API --> ALIGN[Forced Aligner /<br/>Phoneme model]
@@ -35,7 +35,7 @@ flowchart TB
 | --- | --- | --- |
 | Backend | **Python + FastAPI** | Best ecosystem for ML glue (Whisper, TTS, phonemizer all Python-native) |
 | DB | **SQLite** (→ Postgres if it grows) | Zero-ops, fine for single-user |
-| LLM serving | **Ollama**, thinking mode off: **qwen3:4b** for conversation turns (provisional), **mistral-small** for error analysis | Local REST API, easy model swaps. Small model keeps replies fast; the larger one corrects better |
+| LLM serving | **Ollama**, thinking mode off: chat model **not chosen yet**, **mistral-small** for error analysis (provisional) | Local REST API, easy model swaps |
 | ASR | **whisper.cpp** (French model) | Fast, local, word-level timestamps |
 | TTS | **Piper** (fast, good French voices) or **Coqui TTS** (more expressive, slower) | Local, gives phoneme/timing data |
 | G2P (text→phonemes) | **phonemizer** (espeak-ng backend, French) | Standard, free, good French coverage |
@@ -48,7 +48,12 @@ flowchart TB
 
 Everything above runs fully offline once models are downloaded.
 
-**The LLM split is provisional** (see `experiments/01-llm-correction/results/analysis.md`). It rests on 18 easy sentences, one run each, testing correction only. Still untested: conversation quality, the current speed of qwen3:4b (one run was about 10 times slower than earlier ones, cause unknown) and running both models together. `gemma3:12b` is a faster fallback for error analysis (about 16 s per sentence against 24 s), but it marked a correct sentence as wrong.
+**The LLM choices are provisional** (see `experiments/01-llm-correction/results/analysis.md`).
+
+- **Chat:** `qwen3:4b` is ruled out as configured, because with thinking off it returned its reasoning in English as the reply. `qwen3:8b` and `gemma3:12b` are candidates. Judge their French first, then their speed.
+- **Error analysis:** on 25 harder sentences (one run), `mistral-small` got 19 exactly right, changed 2 of 8 correct sentences, tagged 14 of 17 errors acceptably and took 28.5 s per sentence. `gemma3:12b` got 21, changed 3 of 8, tagged 8 of 17 and took 16.5 s. `mistral-small` stays for its tags and fewer false corrections.
+- **Hardware:** Ollama uses the laptop's NVIDIA GPU (6 GB) through Vulkan, and loaded models compete for it. With `mistral-small` loaded, a small chat model ran about 8 times slower. Running analysis on the CPU only is untested.
+- **Also untested:** running alongside Whisper and Piper, repeat runs, and the learner's own mistakes.
 
 ---
 
@@ -178,18 +183,19 @@ sequenceDiagram
     participant Avatar
 
     LLM->>LLM: Build prompt: persona + weak concepts + history
-    LLM->>TTS: Tutor's line (qwen3:4b)
+    LLM->>TTS: Tutor's line (chat model)
     TTS->>Avatar: audio + viseme timeline
     Avatar->>U: speaks + animates
     U->>ASR: speaks response
     ASR->>LLM: transcribed text
-    LLM->>TTS: reply (qwen3:4b), sent straight away
+    LLM->>TTS: reply (chat model), sent straight away
     ASR-)Analyser: queue transcribed text
     Note over Analyser: mistral-small, background<br/>or end of session
     Analyser-->>DB: log attempt and any errors
 ```
 
-- Error analysis stays off the live path: it takes about 24 s per sentence at full CPU speed and has been seen at about 47 s.
+- Error analysis stays off the live path: it takes about 24 to 29 s per sentence and has been seen at about 47 s.
+- Corrections are shown as suggestions, not verdicts, in this mode and in writing mode, because both models tested changed correct sentences. Requiring two models to agree is an idea that hasn't been tried live and is not part of the design.
 - It runs without explanations. If you want one, generate it in a separate call, only for the errors found.
 - Concept tags don't update `mastery` yet. The best result so far is 11 of 13 correct, and the misses are mostly due to overlapping labels in the tag list.
 
@@ -215,7 +221,7 @@ sequenceDiagram
 
 ### Writing mode
 
-`exercise.content` (prompt) → user types → `mistral-small` grades (waiting is acceptable here) against a rubric (grammar, concept-specific check) → writes `feedback`, updates `mastery` for any concept explicitly tested (taken from the exercise, not from LLM tags).
+`exercise.content` (prompt) → user types → `mistral-small` grades (waiting is acceptable here) against a rubric (grammar, concept-specific check) → writes `feedback`, updates `mastery` for any concept explicitly tested (taken from the exercise, not from LLM tags). A model-flagged error on its own does not lower `mastery`; how to confirm a writing grade is still open.
 
 ### Vocab review mode
 
@@ -279,7 +285,7 @@ french-tutor/
 
 | Purpose | Model |
 | --- | --- |
-| Conversation LLM | `ollama pull qwen3:4b` |
+| Conversation LLM | not chosen yet; candidates: `ollama pull qwen3:8b` or `ollama pull gemma3:12b` |
 | Error analysis LLM | `ollama pull mistral-small` |
 | ASR | `whisper.cpp` French-capable model (e.g. `medium` or `large-v3`) |
 | TTS | Piper French voice (`fr_FR-*`) |

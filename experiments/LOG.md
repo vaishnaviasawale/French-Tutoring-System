@@ -18,7 +18,7 @@ One entry per experiment, newest first. Keep entries short. The important line i
 - mistral-small: exact 19/25 (errors 13/17), false positives 2/8, missed 1/17, tags 13/17 strict and 14/17 lenient (one of them on a missed error), 28.5 s per sentence.
 - gemma3:12b: exact 21/25 (errors 16/17), false positives 3/8, missed 0/17, tags 6/17 and 8/17, 16.5 s.
 - Both wrongly added agreement to "Elle s'est lavé les cheveux". Neither is safe to show a learner unchecked.
-**Changes to plan:** pending. mistral-small stays for now (tags, fewer false positives), but §2 should no longer say it simply corrects better, and its caveat about 18 easy sentences is out of date.
+**Changes to plan:** applied 2026-12-02. §1, §2 and §9: chat model marked as not chosen; mistral-small stays for error analysis (tags, fewer false positives); §2 caveats rewritten with the hard-set and GPU findings. §5: corrections shown as suggestions; a model-flagged error alone does not lower mastery.
 **Next:** CPU-only analysis with a chat model on the GPU; judge qwen3:8b conversations; then update the plan.
 
 ## 2026-11-26 — 01 LLM: two models loaded together, and lenient tag scoring
@@ -30,7 +30,7 @@ One entry per experiment, newest first. Keep entries short. The important line i
 - Analysis barely changed (2.7 → 2.4 tok/s). Lowest free RAM 16.8 GB; swap rose from 0.3 to 2.2 GB.
 - **qwen3:4b does not stop thinking.** With `think: false` (also with `/no_think`) it writes English reasoning as the reply and used up 700 tokens without a final answer. qwen3:8b answered in clean French (1 prompt).
 - Lenient tags (s03 and s14 accept overlapping labels), tightened-prompt run: mistral-small 13/13 (strict 11), gemma3:12b 11/13 (9), qwen3:8b 8/13 (6), qwen3:4b 5/13 (4).
-**Changes to plan:** pending. The results contradict §2 and §9: qwen3:4b is unfit for conversation as configured, and the two-model setup needs a GPU placement fix. CLAUDE.md also says there is no NVIDIA GPU.
+**Changes to plan:** applied 2026-12-02 (§1, §2, §5, §9). qwen3:4b is unfit for conversation as configured, and the two-model setup needs a GPU placement fix. CLAUDE.md also says there is no NVIDIA GPU.
 **Next:** run mistral-small on the CPU only (`num_gpu: 0`) so the chat model keeps the GPU; test qwen3:8b as the chat model; then update the plan.
 
 ## 2026-11-21 — 01 LLM: clean and tightened prompt, 4 models, no explanations

@@ -185,6 +185,8 @@ Concept tags missed (expected → got):
 
 ## Changes applied to the plan
 
+**Update 2026-12-02:** the qwen3:4b choice below is superseded. The plan now leaves the chat model open, keeps `mistral-small` for error analysis, cites the hard-set and GPU findings, and shows corrections as suggestions.
+
 - §2 and §9: replace "Qwen3:8b or 14b" as the single LLM. Use a small fast model for conversation turns (qwen3:4b, no thinking, once its speed is re-measured) and `mistral-small` for error analysis, with explanations off.
 - §5, conversation mode: split the "generate reply + note any errors" step. The reply goes out immediately. Error detection runs as a background or end-of-session batch job. At 24 to 47 s per sentence (without explanations, depending on machine speed) it can keep up with a queue between turns, but not in real time. Tag-driven `mastery` updates should wait until the tag taxonomy is fixed (finding 4).
 - State explicitly that thinking mode is off.
@@ -194,8 +196,8 @@ Concept tags missed (expected → got):
 ## Next
 
 1. Run mistral-small and gemma3:12b on the CPU only (`num_gpu: 0`) while a chat model (qwen3:8b) uses the GPU. Gemma's speed advantage may shrink or grow without the GPU, and that could decide between them.
-2. Judge qwen3:8b's French over a few 10-turn conversations, since qwen3:4b is unfit for chat as configured.
-3. Update `planning.md` with the chat model and the hard-set caveats (plan mode).
+2. Compare the French of qwen3:8b and gemma3:12b over a few 10-turn conversations, since qwen3:4b is unfit for chat as configured.
+3. ~~Update `planning.md` with the chat status and the hard-set caveats.~~ Done 2026-12-02.
 4. Guard against false positives: try showing a correction only when two checks agree (for example both models), and measure what that loses.
 5. Add the learner's own mistakes and more agreement traps to the hard set, without changing the prompt to fit them.
 6. Repeat the runs to get accuracy and latency variance.
